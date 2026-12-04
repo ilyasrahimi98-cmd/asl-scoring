@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ASL Scoring"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>html.locked body>*:not(#gate){display:none!important}#gate{display:none}html.locked #gate{display:flex;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;padding:24px;background:#f6f3f0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+#gate form{width:100%;max-width:380px;background:#fff;border:1px solid #e6e1dc;border-radius:20px;padding:28px 24px;box-shadow:0 10px 30px -12px rgba(0,0,0,.18)}
+#gate h1{font-size:22px;margin:0 0 6px;color:#2c2929}#gate p{margin:0 0 18px;color:#706f6f;font-size:15px;line-height:1.45}
+#gate input{width:100%;box-sizing:border-box;min-height:50px;font-size:17px;padding:10px 14px;border:1.5px solid #e6e1dc;border-radius:12px;background:#faf8f6}
+#gate input:focus{outline:none;border-color:#2c2929;background:#fff}
+#gate button{margin-top:12px;width:100%;min-height:50px;border:0;border-radius:12px;background:#2c2929;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#gate .err{color:#ce202e;font-size:14px;margin-top:10px;min-height:18px}</style>
+<script>(function(){var H="f769ac766ba93bc8d534a689f4bbd1154433a2d299d74c6ce488182884966ea3";try{if(localStorage.getItem("aslGate")===H)return}catch(e){}document.documentElement.classList.add("locked")})()</script>
+
+<title>ASL Practical Scoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Zilla+Slab:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, kitchen-proud; a proctor's tool that feels like part of the brand
+   IDEA: the brand's own wall graphics: red field with wave pattern, line icons, a seal-like score dial
+   PICTURE: the live score dial in the red band, then the working sheet itself
+   COLOUR and TYPE: Panda red #ce202e, warm cool-grays, sage/green/yellow/orange as signals; Gotham (Figtree fallback) + Archer italic (Zilla Slab fallback)
+   LAYOUT: red header band with logo, title and dial; sticky icon tabs; one calm column of white cards on warm paper */
+:root{color-scheme:light dark;
+--red:#ce202e;--redd:#a8121f;--char:#2c2929;--g11:#404041;--g8:#706f6f;--g5:#afafaf;--g2:#e0dcd9;
+--sage:#789d90;--green:#87a64e;--yellow:#f6cf3c;--orange:#f19933;
+--bg:light-dark(#f7f5f3,#1b1919);--card:light-dark(#fff,#262323);--ink:light-dark(#2c2929,#f1edea);--mut:light-dark(#706f6f,#b3aeab);
+--line:light-dark(#e7e2de,#3a3636);--soft:light-dark(#f3f0ed,#2f2b2b);--acc:light-dark(#ce202e,#ff5a64);--accbg:light-dark(#ce202e,#d8343f);
+--okbg:light-dark(#eef4e3,#26311b);--okink:light-dark(#4e6a1f,#b9d68a);--warnbg:light-dark(#fff4dd,#3a2c16);--warnink:light-dark(#9a5300,#f7c27a);
+--band:var(--red);--bandink:#fff;--bandsoft:rgba(255,255,255,.78);
+--sans:Gotham,"Gotham SSm",Figtree,system-ui,sans-serif;--serif:Archer,"Zilla Slab",Georgia,serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--band:#2c2929;--wave:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2256%22%20height%3D%2228%22%20viewBox%3D%220%200%2056%2028%22%3E%3Cg%20fill%3D%22%232c2929%22%20stroke%3D%22rgba%28255%2C255%2C255%2C.11%29%22%20stroke-width%3D%221.4%22%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2228%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2221%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%220%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%220%22%20r%3D%2228%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%220%22%20r%3D%2221%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%220%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%220%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2214%22%20r%3D%2228%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2214%22%20r%3D%2221%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2214%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2214%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2228%22%20r%3D%2228%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2228%22%20r%3D%2221%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2228%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%220%22%20cy%3D%2228%22%20r%3D%227%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2228%22%20r%3D%2228%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2228%22%20r%3D%2221%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2228%22%20r%3D%2214%22/%3E%3Ccircle%20cx%3D%2256%22%20cy%3D%2228%22%20r%3D%227%22/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--sans);line-height:1.08;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* header band */
+.band{position:relative;background:var(--band);color:var(--bandink);overflow:hidden;isolation:isolate}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background-image:var(--wave);background-size:56px 28px;opacity:.9}
+.band::after{content:"";position:absolute;inset:auto 0 0 0;height:60%;z-index:-1;background:linear-gradient(to top,rgba(0,0,0,.18),transparent)}
+.bandin{max-width:1120px;margin:0 auto;padding:clamp(22px,4vw,40px) max(4vw,16px) clamp(26px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
+.brandrow{display:flex;gap:clamp(14px,2.4vw,26px);align-items:center}
+.logo{width:clamp(76px,9vw,108px);height:auto;flex:none;display:block}
+.band h1{font-size:clamp(28px,4.4vw,48px);font-weight:800;letter-spacing:-.01em}
+.band .desc{font:italic 400 clamp(16px,1.8vw,20px)/1.35 var(--serif);color:var(--bandsoft);margin:6px 0 0}
+.who{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.who span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:600;white-space:nowrap}
+.dial{display:flex;flex-direction:column;align-items:center;gap:10px}
+.dial svg{width:clamp(150px,16vw,184px);height:auto;display:block;overflow:visible}
+.dial .num{font:800 34px var(--sans);fill:#fff;font-variant-numeric:tabular-nums}
+.dial .of{font:600 11px var(--sans);fill:rgba(255,255,255,.8);letter-spacing:.06em}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:99px;font-size:14px;font-weight:700;white-space:nowrap;background:#fff;color:var(--char)}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--g5)}
+.chip.pass::before{background:var(--green)}.chip.b85::before,.chip.b80::before{background:var(--orange)}.chip.b79::before{background:var(--red)}
+@media(max-width:640px){.bandin{grid-template-columns:1fr}.dial{flex-direction:row;justify-content:flex-start;gap:16px}.dial svg{width:118px}}
+
+/* tabs */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.tabs .ic{--s:26px}.tabs{max-width:1180px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:10px max(4vw,16px);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1 0 auto;display:flex;align-items:center;gap:8px;min-height:56px;padding:8px 10px 8px 8px;border:1.5px solid transparent;border-radius:14px;background:none;cursor:pointer;text-align:left;color:var(--mut);transition:background .15s,border-color .15s}
+.tabs button:hover:not([aria-selected=true]){background:var(--soft)}
+.tabs button[aria-selected=true]{background:var(--card);border-color:var(--line);color:var(--ink);box-shadow:0 1px 2px rgba(44,41,41,.06),0 6px 16px -8px rgba(44,41,41,.18)}
+.tabs .tl{display:flex;flex-direction:column;line-height:1.15;font-weight:700;font-size:14.5px;white-space:nowrap}
+.tabs small{font-weight:500;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;margin-top:3px}
+.tabs button[aria-selected=true] .ic{background:var(--acc)}
+
+/* icons */
+.ic{--s:30px;width:var(--s);height:var(--s);flex:none;display:inline-grid;place-items:center;background:var(--g8);-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+.ic{-webkit-mask:none;mask:none;background:none!important;font-style:normal;font-family:var(--sans);color:var(--g8);border:2px solid currentColor;border-radius:50%;font-weight:800;font-size:calc(var(--s)*.46);line-height:1}.ic::after{content:attr(data-n)}.tabs button[aria-selected=true] .ic,.sechd .badge .ic{color:var(--acc)}
+
+main{max-width:1120px;margin:0 auto;padding:28px max(4vw,14px) 90px}
+section[hidden]{display:none}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,24px);margin:0 0 18px;box-shadow:0 1px 2px rgba(44,41,41,.04)}
+.card h3{font-size:19px;font-weight:700}
+.desc2{font:italic 400 17px/1.4 var(--serif);color:var(--mut);margin:6px 0 0}
+.lead{color:var(--mut);margin:6px 0 0;font-size:15px}
+
+/* section header */
+.sechd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,28px);margin-bottom:18px;position:relative;overflow:hidden}
+.sechd::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--acc)}
+.sechd .badge{align-self:start;width:72px;height:72px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.sechd .badge .ic{--s:44px;background:var(--acc)}
+.kick{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:4px}
+.sechd h2{font-size:clamp(24px,3.2vw,34px);font-weight:800;letter-spacing:-.01em}
+.secscore{text-align:right;line-height:1}
+.secscore b{display:block;font:800 clamp(34px,5vw,48px)/1 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.secscore span{display:block;color:var(--mut);font-size:14px;font-weight:600;margin-top:6px;white-space:nowrap}
+.formula{grid-column:2/-1;font-size:14px;color:var(--mut);margin-top:6px;padding-top:12px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:4px 18px}
+.formula b{color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:640px){.sechd{grid-template-columns:auto minmax(0,1fr)}.sechd .badge{width:52px;height:52px}.sechd .badge .ic{--s:32px}.secscore{grid-column:1/-1;text-align:left;display:flex;align-items:baseline;gap:10px}.secscore span{margin:0}.formula{grid-column:1/-1}}
+
+/* forms */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px 18px}
+label.f{display:block}label.f>span{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+input[type=text],input[type=date],input[type=number],select,textarea{width:100%;min-height:48px;padding:10px 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:16px;transition:border-color .15s,background .15s}
+input:hover,select:hover,textarea:hover{border-color:var(--g5)}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);background:var(--card);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 16%,transparent)}
+input:invalid{border-color:var(--orange)}
+textarea{min-height:96px;resize:vertical;line-height:1.5}
+.ptcard{border:1.5px solid var(--line);border-radius:16px;padding:16px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.ptcard .nm{font-weight:700;font-size:16px}
+.ptrow{display:flex;align-items:center;gap:10px}
+.ptrow input{max-width:120px;font:800 24px var(--sans);text-align:right;padding:6px 12px;min-height:52px;background:var(--card)}
+.ptrow em{font-style:normal;color:var(--mut);font-weight:600;font-size:18px;white-space:nowrap}
+.mini{margin-left:auto;min-height:40px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-size:13.5px;font-weight:600;cursor:pointer;color:var(--mut)}
+.mini:hover{border-color:var(--acc);color:var(--acc)}
+.meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .3s}
+
+/* segmented buttons */
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:46px;padding:8px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:700;font-size:15px;cursor:pointer;transition:all .15s}
+.seg button:hover{border-color:var(--g5)}
+.seg button[aria-pressed=true]{background:var(--char);border-color:var(--char);color:#fff}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:#f1edea;color:var(--char);border-color:#f1edea}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .seg button[aria-pressed=true]{background:#f1edea;color:var(--char);border-color:#f1edea}}
+.seg button.yes[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.seg button.no[aria-pressed=true]{background:var(--accbg);border-color:var(--accbg);color:#fff}
+
+/* observation rows */
+.dishhd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
+.dishhd h3{font-size:21px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--okbg);color:var(--okink)}
+.pill.off{background:var(--warnbg);color:var(--warnink)}
+.rows{margin-top:12px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);transition:background .15s}
+.row:first-child{border-top:0}
+.row.head{background:var(--soft);font-size:13px;font-weight:700;color:var(--mut);padding-block:8px}
+.row .n{color:var(--mut);font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.row .why{display:block;font:italic 400 14px var(--serif);color:var(--mut);margin-top:2px}
+.row.mis{background:var(--warnbg);box-shadow:inset 4px 0 0 var(--orange)}
+.tgs{display:flex;gap:6px}
+.tg{width:108px;white-space:nowrap;min-height:44px;border:1.5px solid var(--line);border-radius:11px;background:var(--card);font-size:14px;font-weight:700;cursor:pointer;color:var(--mut);transition:all .15s}
+.tg:hover{border-color:var(--g5)}
+.tg[aria-pressed=true]{background:var(--accbg);border-color:var(--accbg);color:#fff}
+.tg[aria-pressed=true]::before{content:"✓ "}
+.hdtg{width:108px;text-align:center}
+@media(max-width:640px){.row{grid-template-columns:24px minmax(0,1fr)}.row .tgs{grid-column:2;width:100%}.row.head .tgs{display:none}.tg{flex:1}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+
+.kcwrap{margin-top:18px;padding:16px;border-radius:14px;background:var(--soft)}
+.kcwrap h4{margin:0;font-size:16px}
+.kc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.kc:first-of-type{border-top:0}
+.kc .ans{grid-column:1/-1;font:italic 400 15px/1.4 var(--serif);color:var(--mut)}
+.kc .ans b{font:700 13px var(--sans);font-style:normal;color:var(--ink);margin-right:6px}
+@media(max-width:640px){.kc{grid-template-columns:1fr}}
+.crit{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+@media(max-width:640px){.crit{grid-template-columns:1fr}}
+.ref{font-size:15px;line-height:1.5;background:var(--soft);padding:12px 14px;border-radius:12px;margin-top:12px;border-left:3px solid var(--sage)}
+.ref b{display:block;font-size:12.5px;color:var(--mut);margin-bottom:2px}
+.veg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:end;margin-top:12px}
+.vnum{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;margin-right:10px}
+
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.picker>div>span{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+
+/* section 1 */
+.subnav{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 0 16px;scrollbar-width:none}
+.subnav::-webkit-scrollbar{display:none}
+.subnav button{flex:1 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:58px;padding:9px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700;font-size:15px;text-align:left}
+.subnav button small{font-weight:600;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.subnav button[aria-selected=true]{background:var(--char);border-color:var(--char);color:#fff}.subnav button[aria-selected=true] small{color:rgba(255,255,255,.75)}
+.subnav button.bad small{color:var(--acc)}.subnav button[aria-selected=true].bad small{color:#ffb3b8}
+.p1hd{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 16px;align-items:flex-start}
+.p1hd h3{font-size:22px}.p1hd .meta1{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tagp{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--soft);font-size:13.5px;font-weight:700;color:var(--mut);white-space:nowrap}
+.tbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--acc);color:var(--acc);background:none;font-weight:700;font-size:14px;cursor:pointer}
+.tbtn:hover{background:var(--acc);color:#fff}
+.tbtn::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box;background:linear-gradient(currentColor,currentColor) 50% 15%/2px 45% no-repeat}
+.instr{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--warnbg);color:var(--ink);font-size:15px;border-left:3px solid var(--yellow)}
+.instr b{color:var(--warnink)}
+.rub{margin-top:16px}
+.rubtop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.rubtop .mini{margin-left:0}.rubtop .rubsum{margin-right:auto;font-weight:800;font-size:18px;font-variant-numeric:tabular-nums}
+.rubtop .rubsum small{font-weight:600;font-size:14px;color:var(--mut);margin-left:6px}
+.area{border:1px solid var(--line);border-radius:14px;margin-top:10px;overflow:hidden;background:var(--card)}
+.ahd{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;background:var(--soft)}
+.ahd h4{margin:0;font-size:15px}
+.apts{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mut)}.apts.full{color:var(--okink)}
+.area>.seg{padding:10px 14px 2px}
+.seg.sm button{min-height:40px;padding:6px 12px;font-size:14px}
+.ri{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;text-align:left;padding:12px 14px;border:0;border-top:1px solid var(--line);background:none;cursor:pointer;font-size:15.5px;line-height:1.45;transition:background .12s}
+.ahd+.ri,.area>.seg+.ri,.area>[hidden]+.ri{border-top:0}
+.ri:hover{background:var(--soft)}
+.ri .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--g5);display:grid;place-items:center;margin-top:-1px;transition:all .12s}
+.ri[aria-pressed=true] .box{background:var(--green);border-color:var(--green)}
+.ri[aria-pressed=true] .box::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+.ri .pt{font-weight:800;font-size:13px;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ri[aria-pressed=true] .pt{background:var(--okbg);color:var(--okink)}
+.ri.tri{display:grid;grid-template-columns:minmax(0,1fr) auto;cursor:default;align-items:center}.ri.tri:hover{background:none}
+@media(max-width:640px){.ri.tri{grid-template-columns:1fr}}
+.gate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.gate:first-of-type{border-top:0}
+@media(max-width:640px){.gate{grid-template-columns:1fr}}
+.gatebanner{margin-top:14px;padding:12px 16px;border-radius:12px;font-weight:700;display:flex;gap:10px;align-items:center}
+.gatebanner.ok{background:var(--okbg);color:var(--okink)}.gatebanner.fail{background:var(--red);color:#fff}.gatebanner.pend{background:var(--soft);color:var(--mut)}
+.recipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
+.recipe div{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14.5px}
+.recipe h5{margin:0 0 6px;font-size:13px;color:var(--mut)}.recipe ul{margin:0;padding-left:18px}
+.vegcards{display:grid;gap:16px}
+.proc{margin:12px 0 0;padding:12px 14px 12px 34px;background:var(--soft);border-radius:12px;font-size:14.5px;border-left:3px solid var(--sage)}
+.proc li{margin:3px 0}
+.cksum{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.cksum td,.cksum th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left}.cksum th{font-size:13px;color:var(--mut)}
+.cksum .r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.cksum tr.tot td{font-weight:800;border-bottom:0}
+.navnext{display:flex;justify-content:flex-end;margin-top:6px}
+details.acc{padding:0;overflow:hidden;scroll-margin-top:90px}
+details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:16px clamp(16px,2.4vw,24px);min-height:68px;-webkit-tap-highlight-color:transparent}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary:hover{background:var(--soft)}
+details.acc .ahead{flex:1;min-width:0}details.acc .ahead .kick{margin-bottom:2px}details.acc .ahead h3{font-size:20px}
+details.acc .ahead .sub{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+details.acc .chev{flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft);position:relative}
+details.acc .chev::before{content:"";position:absolute;left:11px;top:9px;width:8px;height:8px;border-right:2.5px solid var(--acc);border-bottom:2.5px solid var(--acc);transform:rotate(45deg);transition:transform .2s,top .2s}
+details.acc[open] .chev::before{transform:rotate(-135deg);top:13px}
+details.acc[open]>summary{border-bottom:1px solid var(--line)}
+details.acc>.accb{padding:16px clamp(16px,2.4vw,24px) clamp(16px,2.4vw,24px)}
+.accnext{display:flex;justify-content:flex-end;margin-top:16px}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:none}
+.acchint{color:var(--mut);font-size:14px;margin:0 4px 10px}
+.dishsel{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;justify-content:space-between}.dishsel .f{flex:1 1 260px;max-width:460px}
+details.brief{padding:0}
+details.brief summary{list-style:none;cursor:pointer;padding:16px 20px;display:flex;gap:12px;align-items:center}details.brief summary>div{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}
+details.brief summary::-webkit-details-marker{display:none}
+details.brief summary span{font-weight:700;font-size:17px}details.brief summary small{color:var(--mut);font-size:14px}
+details.brief summary::after{content:"+";margin-left:auto;font-weight:700;font-size:20px;color:var(--acc)}
+details.brief[open] summary::after{content:"–"}
+.briefin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 28px;padding:0 20px 18px;font-size:15px}
+.briefin h4{margin:12px 0 4px;font-size:15px}.briefin em{font-weight:500;color:var(--mut)}.briefin ul{margin:0;padding-left:18px}
+blockquote{margin:6px 0 0;padding:14px 16px;border-radius:12px;background:var(--soft);font:italic 400 16px/1.55 var(--serif);white-space:pre-wrap;border-left:3px solid var(--acc)}
+.timer{position:fixed;z-index:30;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:8px 8px 8px 18px;border-radius:99px;background:var(--char);color:#fff;box-shadow:0 14px 40px -10px rgba(0,0,0,.5);max-width:calc(100vw - 24px)}
+.timer[hidden]{display:none}
+.timer .tl{font-size:14px;font-weight:600;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer b{font:800 24px var(--sans);font-variant-numeric:tabular-nums;min-width:66px;text-align:right}
+.timer button{min-height:40px;min-width:40px;padding:6px 14px;border-radius:99px;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;cursor:pointer}
+.timer.done{background:var(--red);animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateX(-50%) scale(1.04)}}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{font-size:13px;color:var(--mut);font-weight:700}
+.tbl .r{text-align:right;font-variant-numeric:tabular-nums}.tbl tr.tot td{font-weight:800;border-bottom:0}
+.bands{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin-top:14px}
+.bands div{border-radius:12px;padding:12px 14px;background:var(--soft);font-size:14px;color:var(--mut)}
+.bands b{display:block;font-size:18px;color:var(--ink);margin-bottom:2px}
+.bands div::before{content:"";display:block;width:28px;height:4px;border-radius:4px;margin-bottom:10px;background:var(--c)}
+
+.appcard{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}.appcard[hidden]{display:none}
+.btn:disabled{opacity:.6;cursor:progress}
+.sigpad{position:relative;margin-top:14px;height:170px;border:1.5px dashed var(--g5);border-radius:14px;background:#fff;overflow:hidden}
+.sigpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.sighint{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);color:#afafaf;font:italic 20px var(--serif);pointer-events:none}
+.sigx{position:absolute;left:18px;bottom:30px;color:#afafaf;font-weight:700;pointer-events:none}
+.sigpad::after{content:"";position:absolute;left:44px;right:20px;bottom:34px;border-bottom:1.5px solid #cfc9c5;pointer-events:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:50px;padding:12px 22px;border-radius:12px;border:0;background:var(--accbg);color:#fff;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--red) 70%,transparent);transition:transform .1s,background .15s}
+.btn:hover{background:var(--redd)}.btn:active{transform:translateY(1px)}
+.btn.danger{background:none;border:1.5px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.danger:hover{border-color:var(--red);color:var(--acc)}
+.btn.danger.arm{background:var(--red);color:#fff;border-color:var(--red)}
+.check{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:600}
+.agrcard{border-top:4px solid var(--acc)}
+.agrlist{margin:14px 0 0;padding:0;list-style:none;counter-reset:a;display:grid;gap:0}
+.agrlist li{counter-increment:a;display:grid;grid-template-columns:30px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.45}
+.agrlist li::before{content:counter(a);width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--acc);font-weight:800;font-size:13px;display:grid;place-items:center}
+.agrchk{margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--soft);align-items:flex-start;line-height:1.4}.agrchk input{flex:none;margin-top:1px}
+.rp .agr{margin-top:22px;padding:10px 14px;border:1px solid #cfc9c5;border-radius:6px;break-inside:avoid}.rp .agr h3{margin:0 0 4px}.rp .agr p{margin:0 0 6px;font-size:12px;color:#4a4646}.rp .agr .sig{margin-top:8px}
+.check input{width:22px;height:22px;accent-color:var(--red)}
+.msg{font-size:14px;color:var(--mut)}
+.paperwrap{background:light-dark(#e9e5e1,#141212);border-radius:22px;padding:clamp(10px,3vw,36px)}
+.paper{background:#fff;color:#111;border-radius:4px;box-shadow:0 2px 4px rgba(0,0,0,.06),0 24px 60px -20px rgba(44,41,41,.35);padding:clamp(18px,5vw,56px);max-width:860px;margin:0 auto;overflow-x:auto}
+.foot{max-width:1120px;margin:0 auto;padding:0 max(4vw,16px) 40px;color:var(--mut);font-size:13px;display:flex;gap:14px;align-items:center}
+.foot img{width:40px;height:40px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}#arc{transition:none!important}}
+@media print{body{background:#fff}.band,nav,.noprint,.foot,section:not(#t-final){display:none!important}main{padding:0;max-width:none}.paperwrap{background:none;padding:0}.paper{box-shadow:none;padding:0;max-width:none}}
+</style>
+<style id="rcss">
+.rp{font:12.5px/1.45 Gotham,Figtree,Arial,sans-serif;color:#2c2929}
+.rp .rhd{display:flex;align-items:center;gap:16px;padding-bottom:12px;border-bottom:3px solid #ce202e}
+.rp .rhd img{width:68px;height:68px;flex:none}
+.rp h1{font:800 21px/1.15 Gotham,Figtree,Arial,sans-serif;margin:0}
+.rp .sub{font:italic 14px Archer,"Zilla Slab",Georgia,serif;color:#706f6f;margin-top:2px}
+.rp h2{font:800 14.5px/1.2 Gotham,Figtree,Arial,sans-serif;margin:20px 0 6px;color:#ce202e;break-after:avoid}
+.rp h3{font:700 13px/1.2 Gotham,Figtree,Arial,sans-serif;margin:10px 0 4px;break-after:avoid}
+.rp .meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;margin:14px 0 4px}
+.rp .meta div{border-bottom:1px solid #cfc9c5;padding:5px 0;display:flex;gap:8px}.rp .meta b{flex:none;width:150px;font-weight:600;color:#706f6f}
+.rp table{width:100%;border-collapse:collapse;margin:4px 0}
+.rp th,.rp td{border-bottom:1px solid #e0dcd9;padding:6px 8px;text-align:left;vertical-align:top}
+.rp th{background:#f3f0ed;font-weight:700;font-size:11.5px;color:#404041;border-bottom:1.5px solid #afafaf}
+.rp td.r,.rp th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rp tr.tot td{font-weight:800;border-top:1.5px solid #2c2929;border-bottom:0}
+.rp .res{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#ce202e;color:#fff;border-radius:8px;padding:14px 18px;margin:14px 0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp .res .k{font-size:11px;font-weight:700;opacity:.85}
+.rp .res b{font:800 30px/1 Gotham,Figtree,Arial,sans-serif}
+.rp .res>div:first-child{flex:none}.rp .res .rband{white-space:nowrap;font-weight:800;font-size:16px;background:#fff;color:#2c2929;padding:6px 14px;border-radius:99px}
+.rp .gd{margin:4px 0;padding-left:18px}.rp .gd li{margin:2px 0;color:#706f6f}.rp .gd li.on{font-weight:800;color:#2c2929}
+.rp .mis{color:#9a5300}
+.rp .note{white-space:pre-wrap;border-left:3px solid #789d90;padding:6px 10px;background:#f7f5f3;margin:4px 0}
+.rp .sig{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-top:26px;break-inside:avoid}.rp .sig .sv{height:64px;display:flex;align-items:flex-end;font-size:13.5px;color:#2c2929;padding-bottom:3px}.rp .sig .sv img{max-height:62px;max-width:100%;display:block}.rp .sig .sl{border-top:1px solid #2c2929;padding-top:5px;font-size:11.5px;color:#706f6f}
+.rp .muted{color:#706f6f}.rp .pb{break-before:page}.rp .avoid{break-inside:avoid}
+.rp .rft{margin-top:22px;font-size:10.5px;color:#afafaf;display:flex;justify-content:space-between}
+</style>
+</head><body><div id="gate"><form id="gateForm" autocomplete="off"><h1>ASL Practical Scoring</h1><p>Proctor access only. Enter the proctor passcode to continue.</p><input type="password" id="gatePw" placeholder="Passcode" aria-label="Passcode" autocomplete="current-password"><button type="submit">Unlock</button><div class="err" id="gateErr"></div></form></div>
+<script>(function(){var H="f769ac766ba93bc8d534a689f4bbd1154433a2d299d74c6ce488182884966ea3",f=document.getElementById("gateForm");f.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("gatePw").value.trim().toLowerCase();if(!window.crypto||!crypto.subtle){document.getElementById("gateErr").textContent="Open this page with https in Safari, Chrome or Edge.";return}crypto.subtle.digest("SHA-256",new TextEncoder().encode("asl|"+v)).then(function(b){var h=Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");if(h===H){try{localStorage.setItem("aslGate",H)}catch(_){}document.documentElement.classList.remove("locked");window.dispatchEvent(new Event("resize"))}else{document.getElementById("gateErr").textContent="That passcode isn't right. Try again."}})})})()</script>
+
+<header class="band">
+ <div class="bandin">
+  <div>
+   <div class="brandrow"><div><h1>Above Store Level Practical</h1><p class="desc">Proctor scoring sheet: every section, scored as you go</p></div></div>
+   <div class="who" id="who"></div>
+  </div>
+  <div class="dial">
+   <svg viewBox="0 0 140 140" aria-label="Total score"><circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="11"/>
+    <circle id="arc" cx="70" cy="70" r="58" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="364.4" stroke-dashoffset="364.4" style="transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1)"/>
+    <g transform="rotate(324 70 70)"><line x1="70" y1="4" x2="70" y2="22" stroke="#f6cf3c" stroke-width="3.5" stroke-linecap="round"/></g>
+    <text x="70" y="76" text-anchor="middle" class="num" id="tot">0.0</text><text x="70" y="96" text-anchor="middle" class="of">OF 100</text></svg>
+   <div id="band"></div>
+  </div>
+ </div>
+</header>
+<nav><div class="tabs" id="nav" role="tablist"></div></nav>
+<main>
+<section id="t-info">
+ <div class="sechd"><div class="badge"><i class="ic ic-box" data-n="i"></i></div><div><div class="kick">Start here</div><h2>Exam details</h2><p class="desc2">Who's testing, who's proctoring, and when.</p></div><div></div></div>
+ <div class="card"><div class="grid">
+   <label class="f"><span>Examinee name</span><input type="text" data-k="info.exName" autocomplete="off"></label>
+   <label class="f"><span>Examinee employee ID</span><input type="text" data-k="info.exId" autocomplete="off"></label>
+   <label class="f"><span>Proctor name</span><input type="text" data-k="info.prName" autocomplete="off"></label>
+   <label class="f"><span>Proctor employee ID</span><input type="text" data-k="info.prId" autocomplete="off"></label>
+   <label class="f"><span>Date</span><input type="date" data-k="info.date"></label>
+   <label class="f"><span>Store # (optional)</span><input type="text" data-k="info.store" autocomplete="off"></label>
+ </div></div>
+ <div class="card agrcard" id="agrcard"><div class="p1hd"><div><div class="kick">Before the exam begins</div><h3>Proctor agreement</h3><p class="desc2">Read each statement, check the box, and sign. Your signature prints on the final report.</p></div><span class="pill off" id="agrpill">Not signed</span></div>
+  <ol class="agrlist" id="agrlist"></ol>
+  <label class="check agrchk"><input type="checkbox" id="agrok"><span>I have read the proctor agreement and will conduct this exam with integrity.</span></label>
+  <div class="sigpad"><canvas id="agrpad" aria-label="Proctor agreement signature pad"></canvas><span class="sighint" id="agrhint">Proctor signs here</span><span class="sigx">✕</span></div>
+  <div class="grid" style="margin-top:14px"><label class="f"><span>Proctor name</span><input type="text" data-k="info.prName" autocomplete="off"></label><label class="f"><span>Date signed</span><input type="date" data-k="agr.date" id="agrdate"></label></div>
+  <div class="btns" style="margin-top:12px"><button type="button" class="mini" id="agrClear" style="margin-left:0">Clear signature</button></div></div>
+ <div class="card"><h3>How the 100 points add up</h3>
+  <div style="overflow-x:auto;margin-top:8px"><table class="tbl"><thead><tr><th>Component</th><th class="r">Points</th><th>Scored in</th></tr></thead><tbody id="howtbl"></tbody></table></div>
+  <div class="bands">
+   <div style="--c:var(--green)"><b>90 and up</b>Pass</div>
+   <div style="--c:var(--yellow)"><b>85–89</b>Retake one section same day</div>
+   <div style="--c:var(--orange)"><b>80–84</b>Retake entire exam same day</div>
+   <div style="--c:var(--red)"><b>79 or lower</b>Retake after 2 weeks</div>
+  </div></div>
+ <div class="card noprint appcard" id="appcard" hidden><div><h3>Use it like an app</h3><p class="lead">Install this scoring tool as its own app on this computer, with its own window and icon.</p></div><button class="btn" id="installBtn">Install as app</button></div>
+ <div class="card noprint"><h3>New examinee?</h3><p class="lead">Your entries are kept in this browser on this device until you clear them.</p>
+  <div class="btns" style="margin-top:12px"><button class="btn danger" id="reset">Clear all and start over</button><span class="msg" id="savemsg"></span></div></div>
+</section>
+
+<section id="t-s1" hidden>
+ <div class="sechd"><div class="badge"><i class="ic ic-takeout" data-n="1"></i></div><div><div class="kick">Section 1 · 35 points</div><h2>Kitchen test practical</h2><p class="desc2">Safety gate, food safety, #1 sauce, vegetable prep and four cooked dishes. Tap each behavior the examinee completes.</p></div><div class="secscore"><b id="s1t">0</b><span>of 35</span></div>
+  <div class="formula" id="s1form"></div></div>
+ <details class="card brief noprint"><summary><div><span>Before you begin</span><small>Proctor checklist, welcome script and exam rules</small></div></summary>
+  <div class="briefin">
+   <div><h4>Proctor checklist</h4><ul><li>Verify each examinee's Panda ID on arrival to the exam location.</li><li>Ensure examinees clear the desk of their belongings during the written exam.</li><li>Read the welcome script below out loud.</li></ul>
+   <h4>Examinee protocols</h4><ul><li>Examinees may not refer to the recipe book, UOP, or WorkJam during the exam.</li><li>Company-approved materials posted on the walls (from WorkJam and UOP) may be used as references.</li></ul>
+   <h4>Proctor prerequisite</h4><ul><li>Food Safety Managerial Certification is required.</li></ul></div>
+   <div><h4>Welcome script <em>(required, read aloud)</em></h4><blockquote id="script"></blockquote></div>
+  </div></details>
+ <div class="subnav" id="s1nav" role="tablist"></div>
+ <div id="s1panels"></div>
+</section>
+
+<section id="t-wr" hidden>
+ <div class="sechd"><div class="badge"><i class="ic ic-rice" data-n="W"></i></div><div><div class="kick">20 points</div><h2>Written exam</h2><p class="desc2">80 questions, worth 20% of the exam. Enter how many the examinee answered correctly.</p></div><div class="secscore"><b id="wrt">—</b><span>of 20</span></div></div>
+ <div class="card"><div class="grid"><div class="ptcard"><span class="nm">Questions answered correctly</span><div class="ptrow"><input type="number" inputmode="numeric" min="0" max="80" step="1" data-k="s1.wq" data-max="80" aria-label="Written exam questions correct"><em>/ 80</em><button type="button" class="mini" data-full="s1.wq|80">All correct</button></div><div class="meter"><i id="m-written"></i></div><div class="formula" style="border:0;padding:0;margin:0" id="wrform"></div></div></div></div>
+ <div class="card"><h3>Notes · Written exam</h3><textarea style="margin-top:10px" data-k="notes.wr"></textarea></div>
+</section>
+
+<section id="t-s2" hidden>
+ <div class="sechd"><div class="badge"><i class="ic ic-broccoli" data-n="2"></i></div><div><div class="kick">Section 2 · 5 points</div><h2>Vegetable review & knowledge check</h2><p class="desc2">Pick 3 prepared vegetables from the walk-in. The examinee measures and calls each one; then ask how to achieve spec.</p></div><div class="secscore"><b id="s2w">0.00</b><span>of 5</span></div>
+  <div class="formula"><span>Points <b id="s2e">0</b> of 6</span><span>÷ 6 × 5</span></div></div>
+ <div id="s2v"></div>
+ <div class="card"><h3>Notes · Section 2</h3><textarea style="margin-top:10px" data-k="notes.s2"></textarea></div>
+</section>
+
+<section id="t-s3" hidden>
+ <div class="sechd"><div class="badge"><i class="ic ic-plate" data-n="3"></i></div><div><div class="kick">Section 3 · 20 points · 20 min</div><h2>Serving table quality review</h2><p class="desc2">A point for every observation both of you mark the same way, both checked or both blank.</p></div><div class="secscore"><b id="s3w">20.00</b><span>of 20</span></div>
+  <div class="formula"><span>Matches <b id="s3e">95</b> of 95</span><span>÷ 95 × 20</span></div></div>
+ <div class="card noprint" style="padding-block:12px"><div class="legend" style="margin:0"><span><i style="background:var(--accbg)"></i>Marked</span><span><i style="background:var(--orange)"></i>Proctor and examinee disagree</span></div></div>
+ <div id="s3d"></div>
+ <div class="card"><h3>Notes · Section 3 overall</h3><textarea style="margin-top:10px" data-k="notes.s3"></textarea></div>
+</section>
+
+<section id="t-s4" hidden>
+ <div class="sechd"><div class="badge"><i class="ic ic-noodles" data-n="4"></i></div><div><div class="kick">Section 4 · 20 points</div><h2>Cooking observation & knowledge check</h2><p class="desc2">Observe each dish, then run the knowledge check away from the line. Correct critical mistakes on the spot; that doesn't affect the score.</p></div><div class="secscore"><b id="s4w">0.00</b><span>of 20</span></div>
+  <div class="formula"><span>Observation <b id="s4o">0/0</b> × 70</span><span>Knowledge check <b id="s4k">0/12</b> × 30</span><span>sum × 0.2</span></div></div>
+ <div class="card"><h3>Dishes observed today</h3><p class="lead">Kung Pao Chicken and Orange Chicken are always observed.</p>
+  <div class="picker"><label class="f"><span>Teriyaki grill</span><select id="grillSel" data-k="s4.grill"></select></label><label class="f"><span>Side</span><select id="sideSel" data-k="s4.side"></select></label></div></div>
+ <div id="s4d"></div>
+ <div class="card"><h3>Notes · Section 4 overall</h3><textarea style="margin-top:10px" data-k="notes.s4"></textarea></div>
+</section>
+
+<section id="t-final" hidden>
+ <div class="sechd noprint"><div class="badge"><i class="ic ic-fortune" data-n="✓"></i></div><div><div class="kick">Final</div><h2>Printable report</h2><p class="desc2">Scores, the retake result, every mismatch, knowledge-check answers and all your notes. Save it as a PDF to keep, email or print.</p></div><div></div></div>
+ <div class="card noprint"><div class="btns"><label class="check"><input type="checkbox" id="detail" checked>Include section detail pages</label></div>
+  <div class="btns" style="margin-top:14px"><button class="btn" id="pdfBtn">Save as PDF</button><button class="btn danger" id="printBtn" hidden>Print report</button><span class="msg" id="dlmsg"></span></div></div>
+ <div class="card noprint signcard"><div class="p1hd"><div><h3>Proctor sign-off</h3><p class="desc2">Sign with your finger, stylus or mouse. It prints on the report's signature line.</p></div><button type="button" class="mini" id="sigClear" style="margin-left:0">Clear signature</button></div>
+  <div class="sigpad"><canvas id="sigpad" aria-label="Signature pad"></canvas><span class="sighint" id="sighint">Sign here</span><span class="sigx">✕</span></div>
+  <div class="grid" style="margin-top:14px"><label class="f"><span>Proctor name</span><input type="text" data-k="info.prName" autocomplete="off"></label><label class="f"><span>Date signed</span><input type="date" data-k="sig.date" id="sigdate"></label></div></div>
+ <div class="paperwrap"><div class="paper"><div class="rp" id="report"></div></div></div>
+</section>
+</main>
+<div class="timer noprint" id="timer" hidden><span class="tl" id="tlabel"></span><b id="tclock">0:00</b><button type="button" id="tpause">Pause</button><button type="button" id="tstop" aria-label="Close timer">✕</button></div>
+<footer class="foot noprint"><span>Above Store Level Practical · proctor scoring tool</span></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+{
+const W={RA:"Recipe Accuracy – ensures proper portions, flavor, and appearance",PQ:"Product Quality – ensures proper texture, flavor, and appearance",FS:"Food Safety – ensures food is safe to serve",OC:"Operational Consistency – ensures every Panda restaurant produces the same result"};
+const whyTxt=c=>c.split("|").map(x=>W[x]).join("  or  ");
+const whyShort={RA:"Recipe Accuracy",PQ:"Product Quality",FS:"Food Safety",OC:"Operational Consistency"};
+const whyS=c=>c.split("|").map(x=>whyShort[x]).join(" or ");
+
+const S1=[["fs","Food Safety",10],["sauce","BOH Sauce Preparation",5],["veg","Vegetable Preparation",5],["cook","Cooking",15]];
+
+const VEG=[["Broccoli","Length no less than 2\" and no more than 2 1/2\". Width no less than 1 1/2\" and no more than 2\". Cut off outside florets by rotating the broccoli. Cut the center floret by removing the stem and keep separating florets with the tip of the knife."],
+["Yellow Onion – Hand Cut","Following the procedure is in spec. Peel, cut in half, cut the hard core out in a \"V\". Halves flat side down, measure 1\" lengthwise and cut down across the whole onion. Turn 90° and measure 1\" widthwise, cut down across the whole onion."],
+["Yellow Onion – Veggie Chopper","Following the procedure is in spec. Peel, halve, cut the core out in a \"V\". Ensure the 1\" die is attached. Place one half flat side down on the blade and push down on the handle."],
+["Bell Pepper – Hand Cut","Lay flat stem to bottom and cut in half stem to bottom. Remove stem, seeds and excess skin. Skin side down, cut 3/4\" strips stem to bottom, turn 90° and cut into 3/4\" dices."],
+["Bell Pepper – Veggie Chopper","Following the procedure is in spec. Halve stem to bottom, remove stem, seeds and excess skin. Ensure the 3/4\" die is attached. Lay skin side down on the blade and push down on the handle."],
+["String Bean","Pile on the cutting board. Cut no less than 1 1/2\" and no more than 2\" long."],
+["Mushroom","Lay so it can't roll. Cut no thinner or thicker than 1/2\", no shorter than 1\" and no longer than 1 1/2\", no narrower than 1 1/4\" and no wider than 1 3/4\"."],
+["Zucchini – Hand Cut","Cut off bottom tip and stem, halve lengthwise (thirds if over 12\"). Cut 3/4\" wide slices, lay flat side down and cut 3/4\" pieces, turn 90° and cut into 3/4\" dices."],
+["Zucchini – Veggie Chopper","Cut off bottom tip and stem, halve lengthwise (thirds if over 12\"). Cut 3/4\" wide slices. Ensure the 3/4\" die is attached, lay each slice on the blade and push down on the handle."],
+["Baby Broccoli","Split stems wider than 1\" in half. Cut stems into 1\" pieces, stopping at the florets. Cut florets wider than 1\" to under 1\". Florets no longer than 1 1/2\"."],
+["Cabbage","Following the procedure is in spec. Halve, remove the core in a \"V\". Flat side down, measure 2\" widthwise and cut across; turn 90° and measure 2\" lengthwise and cut across. Break up core pieces that stick together."]];
+
+const S3=[["Honey Walnut Shrimp",["Shrimp evenly coated in sauce","Walnuts evenly sprinkled","Overall darker appearance","Batter falling off","Shrimp has burnt spots"]],
+["Chow Mein",["Noodles are long","Noodles moist","Noodles evenly coated in sauce","Vegetables evenly mixed","Noodles uneven in color","Vegetables wilted"]],
+["Super Greens",["Veggies are bright and fresh","Veggies are turning brown/yellow","Sauce is watery","Burnt garlic","Broccoli is in spec","Cabbage is in spec"]],
+["Black Pepper Sirloin Steak",["Steak is light brown","Steak is moist","Mushrooms and onions are seared","Veggies are bright and fresh","Overall darker in appearance","Sauce dried out in pan","Too much sauce","Broccolini in spec","Onion in spec","Red bell pepper in spec","Mushroom size in spec"]],
+["Fried Rice",["Rice is separated and no clumps","Rice is light brown","Ingredients are evenly distributed","Rice is evenly colored","Rice is dry","Rice is undercooked","Burnt rice"]],
+["Honey Sesame Chicken Breast",["Chicken is evenly coated in sauce","Veggies are bright and fresh","Overall darker in appearance","Too much sauce","String beans in spec","Yellow bell pepper in spec"]],
+["Broccoli Beef",["Beef is light brown","Sauce is thick and glossy","Broccoli is bright and fresh","Overall darker in appearance","Beef is moist","Sauce dried out in pan","Sauce is thin and watery","Broccoli in spec"]],
+["Orange Chicken",["Light golden brown appearance","Sauce is glossy and evenly coated","Smells like vinegar","Dark brown appearance","Too much sauce"]],
+["Kung Pao Chicken",["Chicken is light brown","Sauce is thick and glossy","Veggies are bright and fresh","Overall darker in appearance","Sauce dried out in pan","Chicken is moist","Sauce is too dark and thick","Whole chilis are dark brown, not burnt or unevenly cooked","Red bell pepper in spec","Zucchini size in spec"]],
+["Beijing Beef",["Beef is evenly coated in sauce","Veggies are bright and fresh","Overall darker in appearance","Too much sauce","Red bell pepper in spec","Onion in spec"]],
+["String Bean Chicken Breast",["Chicken is white","Sauce is thick and glossy","Veggies are bright and fresh","Overall darker in appearance","Chicken is moist","Sauce dried out in pan","Sauce is too dark and thick","String beans in spec","Onion size in spec"]],
+["Mushroom Chicken",["Chicken is light brown","Sauce is thick and glossy","Mushrooms are seared","Veggies are bright and fresh","Overall darker in appearance","Sauce dried out in pan","Chicken is moist","Sauce is too dark and thick","Mushrooms in spec","Zucchini in spec"]],
+["Grilled Teriyaki Chicken",["Chicken is dark golden brown","Evenly seared on both sides","Excess liquid pooling in pan","Chicken is too light","Chicken is too dark","Chicken is torn/shredded"]]];
+const S3MAX=S3.reduce((a,d)=>a+d[1].length,0);
+
+const S4={
+kp:["Kung Pao Chicken","Stir-fried entrée",[["Ensures the meat bowl is tared on the scale","RA"],["Accurately measures the protein","RA"],["Holds the bowl in the protein drawer or on the meat weighing scale","FS"],["Turns the flame to high and waits for white smoke at the bottom of the wok","RA|PQ"],["Adds 1 cup of oil around 90% of the wok, then the rest on top: 4 cups (5 total) for Batch #1, or 7 cups (8 total) for Batch #2 or Party Tray","RA"],["Measures the oil temperature and waits until it reaches 275–300˚F","PQ"],["Turns off the flame, adds the protein to the oil","PQ"],["Turns the flame back to high","PQ"],["Starts the appropriate timer","RA|PQ"],["Ensures all meat is covered in oil","PQ"],["After 10 seconds, lowers the flame to medium","PQ"],["When the timer goes off, turns the flame off","PQ|OC"],["Removes the protein with a meat strainer","PQ|OC"],["Strains the protein, confirms it is fully cooked, skims the oil, and drains it into the oil pot","OC"],["If protein is visibly raw, returns it to the oil, flame to high, stirs constantly for 10 seconds","FS"],["Protein meets the protein quality chart standard","PQ"],["Accurately measures vegetables with volume cups","RA"],["Cooks diced red bell pepper and zucchini 10 seconds in boiling water","PQ"],["Drains for 10 seconds","PQ"],["Turns on flame and waits for white smoke","PQ"],["Adds ½ cup of oil to 90% of the wok","PQ|OC"],["Pours out oil, leaving 2 tablespoons","RA"],["Accurately measures whole chili","RA"],["Cooks chili until brown, not black","PQ"],["Measures aromatics accurately (flattens each solid condiment with the ladle)","RA"],["Adds ginger/garlic mix, crushed red chili, and diced green onion (if available); stirs 5 seconds","RA"],["Adds diced chicken","RA"],["Accurately measures cooking wine","RA"],["Adds cooking wine around edge of food","PQ"],["Dissolves starch into sauce by stirring with a flat spoon","PQ"],["Measures #1 sauce accurately and adds to wok","RA"],["Stirs until sauce boils, thickens, and coats all the meat","PQ"],["Tosses meat with sauce","PQ"],["Shakes excess water from the blanching basket","PQ"],["Adds red bell peppers and zucchini; tosses with meat and sauce","RA"],["Measures sesame oil accurately","RA"],["Adds sesame oil around the edge of the wok, tosses","PQ"],["Measures peanuts accurately","RA"],["Adds peanuts into wok, tosses","RA"],["Finished entrée reaches 165˚F (checked inside the wok)","FS"]]],
+oc:["Orange Chicken","Fried entrée",[["Uses the correct amount of Battered Chicken Chunks","RA"],["Hits the correct time for the protein","RA"],["Picks up the fryer basket as soon as the timer goes off","PQ"],["Lets the protein drain for an appropriate time","PQ"],["Turns the flame to high and waits for white smoke","RA|PQ"],["Adds ½ cup of oil around 90% of the wok, then drains back into oil pot","PQ"],["Leaves 2 tablespoons of oil in the wok","RA"],["Measures sauce accurately and adds to wok","RA"],["Keeps flame on high, stirring every 5 seconds until sauce comes to a light boil","PQ"],["Then lowers flame to medium","PQ"],["Immediately adds chicken once flame is lowered to medium","PQ"],["Stirs and tosses until all chicken is evenly coated in sauce","PQ"],["Finished entrée reaches 165˚F (checked inside the wok)","FS"]]],
+clam:["Grilled Teriyaki Chicken – Clamshell","Vulcan Clamshell",[["Places 2 tablespoons of oil on the grill","RA|PQ"],["Spreads it across the whole grill with a spatula","RA|PQ"],["Places chicken smooth side down, left to right and front to back, no overlapping","PQ"],["Keeps 1\" of space on either side and 2\" from the front of the grill","FS"],["Sets a 3-minute timer after closing the clams the first time","RA"],["Presses the spatula tip firmly into the grill to prevent sticking and tearing","PQ"],["Sets a 1:30 timer after flipping and closing the clams the second time","RA"],["Checks each piece's temperature left to right, front to back","FS|OC"],["Uses the thermometer at a 45-degree angle","FS"],["Inserts only halfway through the thickest part","FS"],["Each piece reaches 165˚F","FS"],["Places chicken into serving pan (not past fill line)","FS"]]],
+flat:["Grilled Teriyaki Chicken – Flat Top","Flat top",[["Places 2 tablespoons of oil on the grill","RA|PQ"],["Spreads it across the whole grill with a spatula","RA|PQ"],["Places chicken rough side down, left to right and front to back, no overlapping","PQ"],["Keeps 2\" from the front of the grill","FS"],["Sets a 5-minute timer after placing the last piece","RA"],["Presses the spatula tip firmly into the grill to prevent sticking and tearing","PQ"],["Places the correct number of meat weights (max 6 for 24\", 9 for 36\")","FS"],["Sets a 6-minute timer after placing meat weights","RA"],["Removes weights and checks each piece's temperature left to right, front to back","FS"],["Thermometer at a 45-degree angle, inserted only halfway through the thickest part","FS"],["Each piece reaches 165˚F","FS"],["Places chicken into serving pan (not past fill line)","FS"]]],
+cmpaw:["Chow Mein – PAW","PAW",[["Noodles placed correctly in the microwave","PQ"],["Correct time set to heat the noodles","PQ"],["Measures vegetables accurately","RA"],["Presses the correct program, then start (correct firmware required)","RA"],["Accurately measures oil","RA"],["Adds soybean oil around 90% of wok","RA|PQ"],["Adds vegetables to lower left side of wok","RA"],["Adds noodles by shaking them loose from the bag","PQ"],["Accurately measures cooking wine","RA"],["Adds cooking wine around the edge of the food","PQ"],["Accurately measures basic cooking sauce","RA"],["Slowly adds basic cooking sauce evenly around the noodles","PQ"],["Accurately measures sesame oil","RA"],["Adds sesame oil around the edge of the wok","PQ"],["When the PAW stops, raises the arm and the scraper","RA"],["Uses the starch scooper to bring chow mein to the lower right side","OC"],["Checks temp with a tool pressing the thermometer to the noodles, not touching the wok","FS"],["Dish reaches 165˚F","FS"],["Uses starch scooper to place noodles into serving pan","OC"],["Follows the correct order of the beeps","RA"],["Places ingredients in the correct order","RA"]]],
+cmwok:["Chow Mein – Conventional Wok","Wok",[["Noodles placed correctly in the microwave","PQ"],["Correct time set to heat the noodles","PQ"],["Measures vegetables accurately","RA"],["Heats wok on high flame until white smoke appears","RA|PQ"],["Accurately measures oil","RA"],["Adds soybean oil around 90% of wok","RA|PQ"],["Adds vegetables and stirs quickly to coat with oil","PQ"],["Adds noodles, turning the bag inside out to separate stuck noodles","PQ"],["Accurately measures cooking wine","RA"],["Adds cooking wine around the edge of the food","PQ"],["Accurately measures basic cooking sauce","RA"],["Adds basic cooking sauce around center of the noodles","PQ"],["Tosses noodles, scraping the bottom and lifting until sauce is even","PQ"],["Accurately measures sesame oil","RA"],["Adds sesame oil around the edge of the wok","PQ"],["Scrapes the wok bottom throughout to prevent sticking/burning and distribute ingredients","PQ"],["Uses the starch scooper to pile chow mein at the front of the wok","OC"],["Checks temp with a tool pressing the thermometer to the noodles, not touching the wok","FS"],["Dish reaches 165˚F","FS"],["Uses starch scooper to place noodles into serving pan","OC"]]],
+frpaw:["Fried Rice – PAW","PAW",[["Rice from the rice cabinet is 135˚F or above","FS"],["Presses the correct program, then start (correct firmware required)","RA"],["Accurately measures oil","RA"],["Adds soybean oil around 90% of wok","RA|PQ"],["Accurately measures egg","RA"],["Adds egg to the oil","RA"],["Puts egg carton away immediately","FS"],["Adds rice to wok","RA"],["Breaks up lumps with ladle","PQ"],["Doesn't hit the arm or scraper while breaking up lumps","OC"],["Accurately measures peas and carrots","RA"],["Adds peas and carrots to the wok","RA"],["Accurately measures green onions","RA"],["Adds green onions to wok","RA"],["Accurately measures sesame oil","RA"],["Adds sesame oil around the edge of the wok","RA"],["When the PAW stops, raises the arm and the scraper","RA"],["Uses the starch scooper to bring rice to the lower right side","OC"],["Takes temp with a tool pushing the thermometer to the rice, not touching the wok","FS"],["Dish reaches 165˚F","FS"],["Uses starch scooper to place rice into serving pan","OC"],["Follows the correct order of the beeps","RA"],["Places ingredients in the correct order","RA"]]],
+frwok:["Fried Rice – Conventional Wok","Wok",[["Rice from the rice cabinet is 135˚F or above","FS"],["Heats wok on high flame until white smoke appears","RA|PQ"],["Accurately measures oil","RA"],["Adds soybean oil around 90% of wok","RA|PQ"],["Heats for 5–10 seconds","PQ"],["Turns flame to medium","PQ"],["Accurately measures egg","RA"],["Adds egg to the oil","RA"],["Puts egg carton away immediately","FS"],["Cooks egg until firm","PQ"],["Adds rice to wok","RA"],["Mixes with egg","PQ"],["Breaks up lumps of rice with ladle and turner","PQ"],["Accurately measures peas & carrots and green onions","RA"],["Adds peas & carrots and green onions to wok","RA"],["Accurately measures sesame oil","RA"],["Adds sesame oil around the edge of the wok","PQ"],["Uses the starch scooper to bring rice to the front of the wok","OC"],["Takes temp with a tool pushing the thermometer to the rice, not touching the wok","FS"],["Dish reaches 165˚F","FS"],["Uses starch scooper to place rice into serving pan","OC"]]]};
+const GRILLS=[["clam","Clamshell"],["flat","Flat top"]];
+const SIDES=[["cmpaw","Chow Mein · PAW"],["cmwok","Chow Mein · Wok"],["frpaw","Fried Rice · PAW"],["frwok","Fried Rice · Wok"]];
+
+const GATE=["Follows all uniform standards – hat, apron, non-slip shoes, safety belt","Uses proper kitchen safety tools and equipment – blue glove for rice cabinet","Uses cut resistant gloves with blue poly glove over cut glove during the cutting/preparation sections","Does not leave wok or PAW unattended when the flame is on","Uses the timer and thermometer when cooking all protein"];
+const PC=[["Washed hands after",5],["Didn't touch",5],["Touched, didn't wash",0]];
+const FSA=[
+ ["Proper handwashing",[["Demonstrates proper handwashing: uses soap, scrubs for 20 seconds, rinses, dries",5]]],
+ ["Switching tasks: cooking & prepping",[["Washes hands when moving between cooking and prepping tasks",5]]],
+ ["Switching tasks: washing & food handling",[["Washes hands after washing dishes, before handling food",5]]],
+ ["Switching tasks: washing vegetables",[["Washes hands after cleaning the prep station, and before and after washing vegetables",5]]],
+ ["Personal contact",[["Touches body, hair, or face",5,PC],["Touches uniform, hat, or clothing",5,PC]]],
+ ["Sanitizer solution",[["Confirms the sanitizer solution is 200–400 PPM and properly primes the sanitation towel",5]]],
+ ["Prep sink",[["Washes",5],["Rinses",5],["Sanitizes",5]]]];
+const SAUCE=[
+ ["Measuring liquid",[["Accurately measures 1.5 qt water",1],["Accurately measures 1 qt basic cooking sauce",1]]],
+ ["Measuring starch",[["Accurately measures 1 cup of K-Starch: scoops 3 times and flattens against the side of the container",3]]],
+ ["Stir sauce",[["Adds all of the starch to the liquid",1],["Stirs the starch in, ensuring all starch gets mixed into the liquid",2]]],
+ ["Food safety",[["Covers and places a day dot on the sauce container",2.5],["Stores sauce in walk-in cooler or prep cooler",2.5]]]];
+const VEGI=[["Washes vegetables according to Panda vegetable washing procedures",5],["In spec",5],["Places into appropriate containers with lids and day dots",5]];
+const VEGS={
+ broccoli:["Broccoli crown","Hand cut · 2 ea · 1½–2\" wide × 2–2½\" long","In spec when 8 of 10 pieces measure in spec"],
+ mushroom:["Mushroom","Hand cut · 2 lb · ½\" thick × 1¼–1¾\" wide × 1–1½\" long","In spec when 8 of 10 pieces measure in spec"]};
+const CHOP={
+ onion:["Onion","2 ea · 1\" × 1\" · 1\" blade",["Cuts and removes ¼\" from the top and bottom of the onion","Cuts the onion in half from top to bottom","Cuts and removes the hard part from the core","Peels and removes the skin","Places a container under the veggie chopper","Places ½ onion, flat side down, onto the chopper's 1\" blade using gloved hand","Applies downward pressure to the chopper handle","Places a day dot and lid on the container and stores in the walk-in cooler"]],
+ pepper:["Red bell pepper","2 ea · ¾\" × ¾\" · ¾\" blade",["Places the bell pepper flat on the cutting board and cuts it in half from stem to bottom","Removes the stem, seeds and any excess skin","Places a container under the veggie chopper","Places the bell pepper down onto the chopper's ¾\" blade using gloved hand","Applies downward pressure to the chopper handle","Repeats with the rest of the bell peppers","Places a day dot and lid on the container and stores in the walk-in cooler"]],
+ zucchini:["Zucchini","2 ea · ¾\" × ¾\" · ¾\" blade",["Cuts and removes bottom tip and stem","Cuts zucchini in half widthwise; if longer than 12\", cuts into thirds","Cuts each piece into ¾\" wide slices","Places a container under the veggie chopper","Places pieces of zucchini flat into the chopper's ¾\" blade using gloved hand","Applies downward pressure to the chopper handle","Places a day dot and lid on the container and stores in the walk-in cooler"]]};
+
+const FS165=["Food safety",[["Finished entrée reaches 165˚F (checked inside the wok) and examinee explains the corrective action: sanitize thermometer, flame to high, cook until it reaches 165˚F. Wrong answer = 0",5]]];
+const stirHead=()=>[
+ ["Protein measurement",[["Ensures the meat bowl is tared and accurately measures the protein, holding the bowl in the protein drawer or on the meat weighing scale",1]]],
+ ["Wok preheating",[["Turns the flame to high and waits for white smoke at the bottom of the wok",1]]],
+ ["Oil placement",[["Adds 1 cup of oil around 90% of the wok, then the rest on top: 4 cups (5 total) for Batch #1, or 7 cups (8 total) for Batch #2 or Party Tray",1]]],
+ ["Oil temperature",[["Measures the oil temperature and waits until it reaches 275–300˚F",3]]],
+ ["Protein cooking",[["Turns off the flame, adds the protein to the oil",1],["Turns the flame back to high",0.5],["Starts the appropriate timer",1],["Ensures all meat is covered in oil",0.5]]],
+ ["Flame adjustment",[["After 10 seconds, lowers the flame to medium",3]]],
+ ["Protein removal & doneness",[["When the timer goes off, removes the protein with a meat strainer",1],["Strains the protein, confirms it is fully cooked, skims the oil, and drains it into the oil pot",1],["If protein is visibly raw, returns it to the oil, flame to high, stirs 10 seconds (or explains the corrective action if not undercooked)",1]]],
+ ["Quality of protein",[["Protein meets the protein quality chart standard",5]]]];
+const oil3=[["Measuring oil",{alt:[["Wok clean enough",[["Leaves 2 tablespoons of oil in the wok from cooking the protein",3]]],["Wok too dirty (washes wok)",[["Turns on flame and waits for white smoke",1],["Adds ½ cup of oil to 90% of the wok",1],["Pours out oil, leaving 2 tablespoons",1]]]]}]];
+const oilM=[["Measuring oil",{alt:[["Wok clean enough",[["Leaves 2 tablespoons of oil in the wok from cooking the protein",2],["Measures oil: 1 tbsp for Batch #1/2 and #1, 2 tbsp for Batch #2 and Party Tray",1]]],["Wok too dirty (washes wok)",[["Turns on flame and waits for white smoke",0.5],["Adds ½ cup of oil to 90% of the wok",0.5],["Pours out oil, leaving 2 tablespoons",1],["Measures oil: 1 tbsp for Batch #1/2 and #1, 2 tbsp for Batch #2 and Party Tray",1]]]]}]];
+const arom=t=>["Cooking aromatics",[["Measures aromatics accurately, flattening each solid condiment with the ladle",0.5],[t,0.5]]];
+const wine=p=>["Adding protein & cooking wine",[[p,0.5],["Accurately measures cooking wine",1],["Adds cooking wine around edge of food",0.5]]];
+const sauce5=s=>["Cooking sauce & mixing with protein",[["Dissolves starch into sauce by stirring with a flat spoon",0.5],[s,1],["Stirs until the sauce comes to a boil, thickens, and coats all the meat",1],["Tosses meat with sauce and veg",0.5]]];
+const vegIn=v=>["Adding veggies to wok",[["Shakes excess water from the blanching basket",1],[v,1]]];
+const friedHead=()=>[
+ ["Fried protein measurement",[["Accurately measures the protein",3]]],
+ ["Oil temperature",[["Ensures the oil temperature is 350˚F",3]]],
+ ["Timer",[["Hits the correct time for the protein",3]]],
+ ["Draining protein",[["Picks up the fryer basket as soon as the timer goes off",1],["Lets the protein drain for an appropriate amount of time",1]]]];
+const wokOil=["Measuring oil",[["Turns the flame to high and waits for white smoke",1],["Adds ½ cup of oil around 90% of the wok, drains back into oil pot leaving 2 tablespoons",2]]];
+const tFS=c=>["Food safety",[["Each piece reaches 165˚F and examinee explains the corrective action: "+c+" Wrong answer = 0",5]]];
+const tQ=["Quality check",[["Chicken is dark golden brown",2.5],["Evenly seared on both sides",2.5]]];
+const sideFS=(t,c)=>["Food safety",[[t+" reaches 165˚F (thermometer pushed with a tool, not touching the wok) and examinee explains the corrective action: "+c+" Wrong answer = 0",5]]];
+const cmQ=["Quality check",[["Noodles are long",1],["Noodles are moist and tender",1.5],["Sauce evenly coats noodles",1.5],["Veggies are evenly mixed",1]]];
+const frQ=["Quality check",[["Rice is separated, no clumps",2],["Rice is light brown and evenly colored",2],["Ingredients are evenly distributed",1]]];
+const pan=t=>["Placing into serving pan",[["Uses starch scooper to place "+t+" into serving pan",1]]];
+
+const CK={
+stir:{label:"Stir-fried entrée",max:49,time:0,dishes:{
+ bb:["Broccoli Beef",[...stirHead(),["Cooking & draining vegetables",[["Accurately measures vegetables with volume cups",1],["Cooks broccoli for 10 seconds in boiling water",2],["Drains for 20 seconds",2]]],...oil3,arom("Adds ginger/garlic mix and stirs for 5 seconds"),wine("Adds sliced beef"),sauce5("Measures #5 sauce accurately and adds it to the wok"),vegIn("Adds broccoli and tosses with meat and sauce"),["Finishing dish",[["Measures sesame oil accurately",2],["Adds sesame oil around the edge of the wok and tosses",1]]],FS165,["Quality check",[["Beef is light brown and moist",2],["Sauce is thick and glossy",2],["Broccoli is bright and fresh",1]]]]],
+ kp:["Kung Pao Chicken",[...stirHead(),["Cooking & draining vegetables",[["Accurately measures vegetables with volume cups",1],["Cooks diced red bell pepper & zucchini for 10 seconds in boiling water",2],["Drains for 20 seconds",2]]],["Measuring oil & cooking whole dry chilis",{alt:[["Wok clean enough",[["Leaves 2 tablespoons of oil in the wok from cooking the protein",1],["Measures whole chili accurately and cooks until brown, not black",2]]],["Wok too dirty (washes wok)",[["Turns on flame and waits for white smoke",0.5],["Adds ½ cup of oil to 90% of the wok",0.5],["Pours out oil, leaving 2 tablespoons",1],["Measures whole chili accurately and cooks until brown, not black",1]]]]}],arom("Adds ginger/garlic mix, crushed red chili, and diced green onion (if available); stirs 5 seconds"),wine("Adds diced chicken"),sauce5("Measures #1 sauce accurately and adds it to the wok"),vegIn("Adds red bell peppers and zucchini and tosses with meat and sauce"),["Finishing dish",[["Measures ingredients accurately",1],["Adds sesame oil around the edge of the wok and tosses",1],["Adds peanuts into wok and tosses",1]]],FS165,["Quality check",[["Chicken is light brown and moist",1],["Sauce is thick and glossy",2],["Chilis are dark brown",1],["Veggies are bright and fresh",1]]]]],
+ mc:["Mushroom Chicken",[...stirHead(),["Cooking & draining vegetables",[["Accurately measures vegetables with volume cups",0.5],["Cooks diced zucchini for 10 seconds in boiling water",1],["Drains for 10 seconds",1]]],...oilM,["Stir frying vegetables",[["Accurately measures vegetables with volume cups",1.5],["Adds mushrooms and stir-fries 10 seconds or until the edges begin to char",1]]],arom("Adds ginger/garlic mix and stirs for 5 seconds"),wine("Adds diced chicken"),sauce5("Measures sauce accurately; adds #5 sauce"),vegIn("Adds zucchini and tosses with meat and sauce"),["Finishing dish",[["Measures ingredients accurately",1],["Adds sesame oil around the edge of the wok and tosses",2]]],FS165,["Quality check",[["Chicken is light brown and moist",1],["Sauce is thick and glossy",2],["Mushrooms are seared",1],["Zucchini is bright and fresh",1]]]]],
+ sb:["String Bean Chicken Breast",[...stirHead(),["Cooking & draining vegetables",[["Accurately measures vegetables with volume cups",0.5],["Cooks string beans in the fryer for 15 seconds",1],["Transfers to boiling water for 1 second and drains for 10 seconds",1]]],...oil3,["Stir frying vegetables",[["Accurately measures vegetables with volume cups",1.5],["Adds onion and stir-fries 10 seconds or until the edges begin to char",1]]],arom("Adds ginger/garlic mix and stirs for 5 seconds"),wine("Adds sliced chicken breast"),sauce5("Measures sauce accurately; adds #5 sauce"),vegIn("Adds string beans and tosses with meat and sauce"),["Finishing dish",[["Measures ingredients accurately",1],["Adds sesame oil around the edge of the wok and tosses",2]]],FS165,["Quality check",[["Chicken is white and moist",2],["Sauce is thick and glossy",2],["String beans are bright and fresh",1]]]]],
+ bp:["Black Pepper Sirloin Steak",[...stirHead(),["Cooking & draining vegetables",[["Accurately measures vegetables with volume cups",0.5],["Cooks baby broccoli for 10 seconds in boiling water",1],["Drains for 10 seconds",1]]],...oilM,["Stir frying vegetables",[["Accurately measures vegetables with volume cups",1.5],["Adds onion, bell peppers, and mushrooms and stir-fries 10 seconds or until the edges begin to char",1]]],arom("Adds garlic in oil and stirs for 5 seconds"),["Adding protein",[["Adds sirloin steak",2]]],["Cooking sauce & mixing with protein",[["Measures sauce accurately with a 2 oz spoodle",1],["Adds Black Pepper Sauce by tapping the spoodle 3 times",0.5],["Stirs until the sauce comes to a boil and coats all the meat",1],["Tosses meat with sauce and veg",0.5]]],vegIn("Adds baby broccoli and tosses with meat and sauce"),["Finishing dish",[["Places Black Pepper Sirloin Steak into serving pan",3]]],FS165,["Quality check",[["Steak is light brown and moist",2],["Mushrooms and onions are seared",2],["Baby broccoli is bright and fresh",1]]]]]}},
+fried:{label:"Fried entrée",max:37,time:480,note:"Cook two Batch #1 of the called dish back to back. High-efficiency fryer: Orange Chicken uses the fryer buttons (1 for Batch #1, 2 for Batch #2); Beijing Beef fry time is 4:30 on the regular timer.",dishes:{
+ oc:["Orange Chicken",[...friedHead(),wokOil,["Measuring sauce",[["Accurately measures sauce and adds it to the wok",4]]],["Boiling sauce",[["Keeps flame on high, stirring every 5 seconds until sauce comes to a light boil",2],["Then lowers flame to medium",2]]],["Tossing chicken in sauce",[["Immediately adds chicken to the wok",2.5],["Stirs and tosses until all chicken is evenly coated",2.5]]],FS165,["Quality check",[["Chicken is crispy and light golden brown",2],["Sauce is glossy and evenly coated",2],["Smells like vinegar",1]]]]],
+ bj:["Beijing Beef",[...friedHead(),["Cooking vegetables",[["Accurately measures vegetables with volume cups",2],["Places bell peppers and onions into the same fryer basket as the beef strips; cooks 5 seconds",1]]],wokOil,["Cooking aromatics",[["Measures aromatics accurately, flattening each condiment with the ladle",0.5],["Adds ginger/garlic mix and crushed red chili; stirs 5 seconds",0.5]]],["Measuring sauce",[["Accurately measures sauce and adds it to the wok",3]]],["Boiling sauce",[["Keeps flame on high, stirring every 5 seconds until a light boil",1.5],["Then lowers flame to medium",1.5]]],["Tossing beef in sauce",[["Immediately adds beef and vegetables to the wok",1.5],["Stirs and tosses until all beef is evenly coated",1.5]]],FS165,["Quality check",[["Beef is crispy",2],["Sauce is glossy and evenly coated",2],["Veggies are bright and fresh",1]]]]],
+ hs:["Honey Sesame Chicken Breast",[...friedHead(),["Cooking vegetables",[["Accurately measures vegetables with volume cups",1.5],["Places bell peppers into the same fryer basket as the chicken strips; cooks 5 seconds",0.5]]],["Frying vegetables",[["Accurately measures vegetables with volume cups",0.5],["Cooks string beans in the fryer 15 seconds and lets them drain",0.5]]],wokOil,["Cooking aromatics",[["Measures aromatics accurately, flattening each condiment with the ladle",0.5],["Adds ginger/garlic and stirs 5 seconds",0.5]]],["Measuring sauce",[["Accurately measures sauce and adds it to the wok",3]]],["Boiling sauce",[["Keeps flame on high, stirring every 5 seconds until a light boil",1.5],["Then turns flame off",1.5]]],["Tossing chicken in sauce",[["Immediately adds chicken breast and vegetables to the wok",0.5],["Stirs and tosses until all chicken is evenly coated",1]]],["Finishing dish",[["Accurately measures sesame oil",1],["Adds sesame oil around the wok and tosses",0.5]]],FS165,["Quality check",[["Chicken is crispy",2],["Sauce is glossy and evenly coated",2],["Veggies are bright and fresh",1]]]]],
+ hw:["Honey Walnut Shrimp",[...friedHead(),["Preparing wok",[["Washes the wok and makes sure it is dry",3]]],["Measuring sauce",[["Accurately measures sauce and adds it to the wok",4]]],["Boiling sauce",[["Keeps flame on medium, stirring until sauce comes to a light boil",2],["Then turns flame off",2]]],["Tossing shrimp in sauce",[["Immediately adds shrimp to the wok",2.5],["Stirs and tosses until all shrimp is evenly coated",2.5]]],FS165,["Quality check",[["Shrimp is crispy",2],["Sauce is glossy and evenly coated",2],["Walnuts are evenly sprinkled",1]]]]]}},
+teri:{label:"Teriyaki chicken",max:33,time:480,dishes:{
+ clam:["Clamshell",[["Verbal test: grill calibration",[["Where do you place the thermometer? In the center of each section of the grill, and the center of each clam",1],["How do you hold it? Wear heat-resistant blue glove; hold steady until temp rises, stops rising and drops 1 degree",1],["When do you take the temperature? Grill: 1 cup of water on one section, 3-minute timer, then place thermometer. Clam: when the right indicator light turns off",1],["Acceptable ranges? Grill 370–380˚F, Clam 400–410˚F",0.5],["Target temperatures? Grill 375˚F, Clam 405˚F",0.5],["How often must you calibrate? Whenever quality is consistently out of standard",1]]],
+  ["Adding oil to grill",[["Places 2 tablespoons of oil on the grill",1],["Spreads it across the whole grill with a spatula",1]]],
+  ["Chicken placement",[["Places chicken smooth side down, left to right and front to back, without overlapping",2],["Keeps 1\" of space on either side and 2\" from the front of the grill",1]]],
+  ["Timing",[["Sets a 3-minute timer after closing the clams the first time",2.5],["Sets a 1:30 timer after flipping and closing the clams the second time",2.5]]],
+  ["Flipping technique",[["Uses the back of the spatula, pressing the tip firmly into the grill to prevent sticking and tearing",3]]],
+  ["Temperature check",[["Checks each piece left to right, front to back, thermometer at 45˚ inserted halfway through the thickest part",5]]],
+  tFS("flip the piece, sanitize thermometer, keep checking; remove chicken at 165˚F; close clams, 30-second timer, repeat until all reach 165˚F; place in serving pan (not past fill line)."),tQ]],
+ flat:["Flat top",[["Verbal test: grill calibration",[["Where do you place the thermometer? In the center of each section of the grill",1],["How do you hold it? Hold steady until temp rises, stops rising and drops 1 degree",1],["When do you take the temperature? 1 cup of water on one section, 3-minute timer; when indicator light or timer goes off, place thermometer",1],["Temperature range? 360–370˚F",0.5],["Target temperature? 365˚F",0.5],["How often must you calibrate? Whenever quality is consistently out of standard",1]]],
+  ["Adding oil to grill",[["Places 2 tablespoons of oil on the grill",1],["Spreads it across the whole grill with a spatula",1]]],
+  ["Chicken placement",[["Places chicken rough side down, left to right and front to back, without overlapping",2],["Keeps 2\" from the front of the grill",1]]],
+  ["Timing",[["Sets a 5-minute timer after placing the last piece",2],["Sets a 6-minute timer after flipping",2],["Places the correct amount of meat weights",1]]],
+  ["Flipping technique",[["Uses the back of the spatula, pressing the tip firmly into the grill to prevent sticking and tearing",3]]],
+  ["Temperature check",[["Removes meat weights; checks each piece left to right, front to back, thermometer at 45˚ inserted halfway through the thickest part",5]]],
+  tFS("flip the piece, sanitize thermometer, keep checking; remove chicken at 165˚F; 1-minute timer (no meat weights), repeat until all reach 165˚F."),tQ]]}},
+side:{label:"Chow Mein or Fried Rice",max:0,time:480,dishes:{
+ cmpaw:["Chow Mein · PAW",[["Microwaving noodles",[["Places the noodles correctly in the microwave and sets the correct time",3]]],["Measuring vegetables",[["Measures vegetables accurately",3]]],["Starting program",[["Presses the correct program, then start (correct firmware installed)",2]]],["Adding oil",[["Accurately measures oil",2],["Adds soybean oil around 90% of wok",1]]],["Adding vegetables",[["Adds vegetables to the lower left side of the wok",1]]],["Adding noodles",[["Adds noodles by shaking them loose from the bag",2]]],["Adding cooking wine",[["Accurately measures cooking wine",0.5],["Adds cooking wine around the edge of the food",0.5]]],["Adding basic cooking sauce",[["Accurately measures basic cooking sauce",1.5],["Slowly adds sauce evenly around the noodles",1.5]]],["Adding sesame oil",[["Accurately measures sesame oil",0.5],["Adds sesame oil around the edge of the wok",0.5]]],sideFS("When the PAW stops, raises arm and scraper, brings chow mein to the lower right with the starch scooper. Chow mein","sanitize thermometer, lower arm and scraper, push the green button 4 seconds, repeat until 165˚F."),pan("noodles"),cmQ]],
+ cmwok:["Chow Mein · Wok",[["Microwaving noodles",[["Places the noodles correctly in the microwave and sets the correct time",2]]],["Measuring vegetables",[["Measures vegetables accurately",3]]],["Heating wok",[["Heats wok on high flame until white smoke appears",2]]],["Adding oil",[["Accurately measures oil",1],["Adds soybean oil around 90% of wok",1]]],["Adding vegetables",[["Adds vegetables to wok",1]]],["Adding noodles",[["Adds noodles, turning the bag inside out to separate stuck noodles",2]]],["Adding cooking wine",[["Accurately measures cooking wine",0.5],["Adds cooking wine around the edge of the food",0.5]]],["Adding basic cooking sauce",[["Accurately measures basic cooking sauce",1],["Adds sauce around the center of the noodles",1],["Tosses noodles, scraping the bottom and lifting until sauce is evenly distributed",1]]],["Adding sesame oil",[["Accurately measures sesame oil",0.5],["Adds sesame oil around the edge of the wok",0.5]]],["Using turner",[["Scrapes the bottom of the wok throughout to prevent sticking and burning and to distribute ingredients",2]]],sideFS("Piles chow mein at the front of the wok with the starch scooper. Chow mein","sanitize thermometer, flame to high, keep scraping and turning until 165˚F."),pan("noodles"),cmQ]],
+ frpaw:["Fried Rice · PAW",[["Food safety: rice temperature",[["Ensures rice from the rice cabinet is 135˚F or above",5]]],["Starting program",[["Presses the correct program, then start (correct firmware); 1st beep confirms flame is on",2]]],["Adding oil",[["Accurately measures oil",2],["Adds soybean oil around 90% of wok after 2nd beep",1]]],["Adding egg",[["Accurately measures egg",1],["Adds egg to the oil after 3rd beep",1],["Puts egg carton away immediately",1]]],["Adding rice",[["Adds rice to wok after 4th beep",1],["Breaks up lumps with ladle without hitting the arm or scraper",1]]],["Peas & carrots",[["Accurately measures peas and carrots; adds after 5th beep",1]]],["Green onions",[["Accurately measures green onions; adds after 6th beep",1]]],["Adding sesame oil",[["Accurately measures sesame oil",0.5],["Adds sesame oil around the edge of the wok after 7th beep",0.5]]],sideFS("After the 8th long beep, raises arm and scraper, brings rice to the lower right with the starch scooper. Rice","lower arm and scraper, push the green button 4 seconds, repeat until 165˚F."),pan("rice"),frQ]],
+ frwok:["Fried Rice · Wok",[["Food safety: rice temperature",[["Ensures rice from the rice cabinet is 135˚F or above",5]]],["Heating wok",[["Heats wok on high flame until white smoke appears",2]]],["Adding oil",[["Accurately measures oil",2],["Adds soybean oil around 90% of wok",0.5],["Heats for 5–10 seconds",0.5]]],["Adding egg",[["Turns flame to medium",1],["Accurately measures egg",1],["Adds egg, puts egg carton away immediately, cooks until firm",1]]],["Adding rice",[["Adds rice to wok",1],["Mixes with egg",1]]],["Breaking up lumps",[["Breaks up lumps of rice with ladle and turner",1]]],["Peas & carrots and green onions",[["Accurately measures peas & carrots and green onions; adds to wok",1]]],["Adding sesame oil",[["Accurately measures sesame oil",0.5],["Adds sesame oil around the edge of the wok",0.5]]],sideFS("Brings rice to the front of the wok with the starch scooper. Rice","cook until the rice reaches 165˚F."),pan("rice"),frQ]]}}};
+const CKORDER=["stir","fried","teri","side"];
+const S1SUB=[["gate","Safety gate"],["fs","Food safety"],["sauce","#1 Sauce"],["veg","Vegetables"],["cook","Cooking"]];
+const SCRIPT=`I will be your proctor for this exam session. I will administer and observe this practical, in-person exam according to the Panda Restaurant Group exam rules. During this exam, you will be asked to demonstrate the tasks assigned. I will monitor the administration of the exam at all times.
+
+I am not allowed to answer questions during this exam, including rephrasing, interpreting, coaching, or guiding you through the required tasks. I will also report any form of cheating and cooperate with any security-related inquiries.
+
+Evaluation is based on the examinee's ability to physically demonstrate each required task. The examinee must complete each task as directed.`;
+
+const LOGO="";
+if(LOGO){for(const id of ["hdrlogo","ftlogo"]){const im=document.getElementById(id);if(im)im.src=LOGO}}
+const TABS=[["info","Exam info","box","i"],["s1","Kitchen test","takeout","1"],["s2","Veg review","broccoli","2"],["s3","Serving table","plate","3"],["s4","Cook observation","noodles","4"],["wr","Written exam","rice","W"],["final","Final report","fortune","✓"]];
+const KEY="aslPracticalV1";
+const AGR=["I hold a current Food Safety Managerial Certification.", "I will verify the examinee's Panda ID and read the welcome script aloud exactly as written.", "I will not answer questions, rephrase, interpret, give hints or guide the examinee during the exam.", "I will score every section honestly and accurately, based only on what I observe and the official rubric.", "I will keep exam materials, answer keys and results confidential and share them only with authorized leaders.", "I will report any cheating, conflict of interest or exam security concern."];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const f2=n=>(Math.round(n*100)/100).toFixed(2);
+const blank=()=>({info:{},k1:{g:{},r:{},a:{},pc:{},n:{},sel:{stir:"bb",fried:"oc",teri:"clam",side:"cmpaw"},chop:"onion",sub:"gate"},sig:{},agr:{},s1:{},s2:[{},{},{}],s3:{o:{},n:{}},s4:{grill:"clam",side:"cmpaw",o:{},kc:{},n:{}},notes:{},tab:"info"});
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!st||!st.s4)st=blank();
+if(!st.k1)st.k1=blank().k1;
+if(!st.sig)st.sig={};
+if(!st.agr)st.agr={};
+function $(s){return document.querySelector(s)}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));$("#savemsg").textContent="Saved on this device"}catch(e){$("#savemsg").textContent="This browser can't save, so keep this tab open"}};
+const getK=k=>k.split(".").reduce((o,p)=>o==null?undefined:o[p],st);
+const setK=(k,v)=>{const ps=k.split(".");let o=st;ps.slice(0,-1).forEach(p=>{if(o[p]==null||typeof o[p]!=="object")o[p]={};o=o[p]});o[ps[ps.length-1]]=v};
+const num=(v,max)=>{if(v===""||v==null)return null;const n=parseFloat(v);if(isNaN(n))return null;return Math.max(0,Math.min(max,n))};
+
+$("#nav").innerHTML=TABS.map(([k,l,ic,n])=>`<button role="tab" data-tab="${k}" id="tb-${k}"><i class="ic ic-${ic}" data-n="${n}"></i><span class="tl">${l}<small id="tm-${k}"></small></span></button>`).join("");
+const HOW=[["Food Safety",10,"Section 1 (calculated)"],["BOH Sauce Preparation",5,"Section 1 (calculated)"],["Vegetable Preparation",5,"Section 1 (calculated)"],["Cooking",15,"Section 1 (calculated)"],["Vegetable Review",5,"Section 2 (calculated)"],["Serving Table Quality Review",20,"Section 3 (calculated)"],["Cooking Observation & Knowledge Check",20,"Section 4 (calculated)"],["Written Exam",20,"Written exam (questions correct ÷ 80 × 20)"]];
+$("#howtbl").innerHTML=HOW.map(r=>`<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td>${r[2]}</td></tr>`).join("")+`<tr class="tot"><td>Total</td><td class="r">100</td><td></td></tr>`;
+
+const pid=p=>p.replace(/\./g,"_");
+const fp=n=>(n%1?n:n)+(n===1?" pt":" pts");
+const vegAreas=k=>{const hand=VEGS[k];const nm=hand?hand[0]:CHOP[k][0];return [[nm,[VEGI[0],[hand?"In spec: 8 of 10 pieces measure in spec":"In spec: follows the veggie chopper procedure",5],VEGI[2]]]]};
+function areasFor(path){if(path==="fs")return FSA;if(path==="sauce")return SAUCE;if(path.startsWith("veg."))return vegAreas(path.split(".").pop());if(path.startsWith("ck.")){const d=path.slice(3);for(const c of CKORDER)if(CK[c].dishes[d])return CK[c].dishes[d][1]}return []}
+function rub(path){
+ const areas=areasFor(path),S=st.k1.r[path]||{},A=st.k1.a[path]||{},id=pid(path);
+ return `<div class="rub" id="rub-${id}"><div class="rubtop"><span class="rubsum" id="rt-${id}"></span><button type="button" class="mini" data-all="${path}">Mark all earned</button><button type="button" class="mini" data-none="${path}">Clear</button></div>`+areas.map((a,ai)=>{
+  let alt=null,items=a[1];if(!Array.isArray(items)){alt=A[ai]||0;items=a[1].alt[alt][1]}
+  return `<div class="area">${path.startsWith("veg.")?`<span hidden id="ap-${id}-${ai}"></span>`:`<div class="ahd"><h4>${esc(a[0])}</h4><span class="apts" id="ap-${id}-${ai}"></span></div>`}${alt!=null?`<div class="seg sm">${a[1].alt.map((x,xi)=>`<button type="button" data-alt="${path}|${ai}|${xi}" aria-pressed="${xi===alt}">${esc(x[0])}</button>`).join("")}</div>`:""}`+
+  items.map((it,ii)=>{const key=alt==null?`${ai}-${ii}`:`${ai}-${alt}-${ii}`,v=S[key];
+   if(it[2])return `<div class="ri tri"><span>${esc(it[0])}</span><div class="seg sm">${it[2].map((o,oi)=>`<button type="button" class="${o[1]?"yes":"no"}" data-ro="${path}|${key}|${oi}" aria-pressed="${v===oi}">${o[0]} · ${o[1]}</button>`).join("")}</div></div>`;
+   return `<button type="button" class="ri" data-ri="${path}|${key}" aria-pressed="${!!v}"><span class="box"></span><span>${esc(it[0])}</span><span class="pt">${fp(it[1])}</span></button>`}).join("")+`</div>`}).join("")+`</div>`;
+}
+function scoreRub(path){
+ const areas=areasFor(path),S=st.k1.r[path]||{},A=st.k1.a[path]||{};let e=0,m=0;
+ const out=areas.map((a,ai)=>{let alt=null,items=a[1];if(!Array.isArray(items)){alt=A[ai]||0;items=a[1].alt[alt][1]}let ae=0,am=0;const missed=[];
+  items.forEach((it,ii)=>{const key=alt==null?`${ai}-${ii}`:`${ai}-${alt}-${ii}`,v=S[key];am+=it[1];const got=it[2]?(v!=null&&it[2][v]?it[2][v][1]:0):(v?it[1]:0);ae+=got;if(got<it[1])missed.push([it[0],it[1]-got])});
+  e+=ae;m+=am;return{t:a[0],e:ae,m:am,missed}});
+ return{e,m,areas:out,d:m?e/m:0};
+}
+const ckPath=c=>"ck."+st.k1.sel[c];
+const vegPaths=()=>["veg.broccoli","veg.mushroom","veg."+st.k1.chop];
+const allPaths=()=>["fs","sauce",...vegPaths(),...CKORDER.map(ckPath)];
+const tBtn=(sec,label)=>`<button type="button" class="tbtn" data-timer="${sec}|${label}">${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")} timer</button>`;
+const noteBox=(k,l)=>`<label class="f" style="margin-top:16px"><span>${l}</span><textarea data-k="k1.n.${k}" style="min-height:76px"></textarea></label>`;
+const nextBtn=k=>{const i=S1SUB.findIndex(x=>x[0]===k);const n=S1SUB[i+1];return n?`<div class="navnext"><button type="button" class="btn danger" data-sub="${n[0]}">Next: ${n[1]} →</button></div>`:`<div class="navnext"><button type="button" class="btn danger" data-tab="s2">Next: Section 2 →</button></div>`};
+function renderS1(){
+ $("#script").textContent=SCRIPT;
+ $("#s1nav").innerHTML=S1SUB.map(([k,l])=>`<button type="button" role="tab" data-sub="${k}" id="sn-${k}">${l}<small id="snm-${k}"></small></button>`).join("");
+ const P={};
+ P.gate=`<div class="card"><div class="p1hd"><div><h3>Food & restaurant safety gate</h3><p class="desc2">Failing any one of these is an automatic fail of the practical kitchen test.</p></div><span class="tagp">Pass / fail</span></div>
+  <div style="margin-top:10px">${GATE.map((g,i)=>`<div class="gate"><span>${esc(g)}</span><div class="seg">${seg(`k1.g.${i}`,[["p","Pass","yes"],["f","Fail","no"]],st.k1.g[i])}</div></div>`).join("")}</div>
+  <div class="gatebanner" id="gateban"></div>${noteBox("gate","Notes")}</div>${nextBtn("gate")}`;
+ P.fs=`<div class="card"><div class="p1hd"><div><h3>Food safety</h3><p class="desc2">Observe the examinee throughout the practical and make sure they follow all food safety SOPs.</p></div><div class="meta1"><span class="tagp">10% · scored out of 50</span></div></div>${rub("fs")}${noteBox("fs","Notes")}</div>${nextBtn("fs")}`;
+ P.sauce=`<div class="card"><div class="p1hd"><div><h3>BOH sauce preparation · #1 Sauce</h3><p class="desc2">Make 1 batch of #1 Sauce Base.</p></div><div class="meta1"><span class="tagp">5% · out of 13</span>${tBtn(600,"#1 Sauce")}</div></div>
+  <p class="instr"><b>Proctor:</b> When measuring liquids, the container must sit on a flat surface or it isn't an accurate measurement. Allotted time: 10 minutes.</p>
+  <div class="recipe"><div><h5>Recipe · #1 Sauce mix</h5><ul><li>2.5 qt #1 Sauce Base</li><li>1 cup starch</li></ul></div><div><h5>Tools</h5><ul><li>4 qt SS saucepan</li><li>2 qt liquid measuring cup</li><li>1 cup dry measuring cup</li><li>14" whisk</li></ul></div></div>
+  ${rub("sauce")}${noteBox("sauce","Notes")}</div>${nextBtn("sauce")}`;
+ const ch=st.k1.chop;
+ P.veg=`<div class="card"><div class="p1hd"><div><h3>Vegetable preparation</h3><p class="desc2">Washing, cutting and storing. Wash, rinse and sanitize the prep sink first; no need to repeat between vegetables.</p></div><div class="meta1"><span class="tagp">5% · out of 45</span>${tBtn(720,"Vegetable prep")}</div></div>
+  <div style="margin-top:14px"><span style="display:block;font-size:14px;font-weight:700;margin-bottom:8px">Veggie chopper vegetable (pick 1)</span><div class="seg">${seg("k1.chop",Object.entries(CHOP).map(([k,v])=>[k,v[0]]),ch)}</div></div></div>
+  <div class="vegcards">${["broccoli","mushroom"].map(k=>`<div class="card"><div class="p1hd"><div><h3>${VEGS[k][0]}</h3><p class="desc2">${esc(VEGS[k][1])}</p></div><label class="f" style="min-width:170px"><span>Pieces in spec</span><div class="ptrow"><input type="number" inputmode="numeric" min="0" max="10" step="1" data-k="k1.pc.${k}" data-max="10" style="font-size:18px;min-height:46px"><em>/ 10</em></div></label></div>${rub("veg."+k)}</div>`).join("")}
+  <div class="card"><div class="p1hd"><div><h3>${CHOP[ch][0]} <span class="tagp" style="vertical-align:3px">Veggie chopper</span></h3><p class="desc2">${esc(CHOP[ch][1])}</p></div></div><ol class="proc">${CHOP[ch][2].map(x=>`<li>${esc(x)}</li>`).join("")}</ol>${rub("veg."+ch)}</div></div>
+  <div class="card">${noteBox("veg","Notes · Vegetable prep").replace('margin-top:16px','margin-top:0')}</div>${nextBtn("veg")}`;
+ P.cook=`<div class="card"><div class="p1hd"><div><h3>Cooking</h3><p class="desc2">One stir-fried entrée, one fried entrée, Teriyaki Chicken, and Fried Rice or Chow Mein. Each dish is scored as a decimal; the four are averaged.</p></div><span class="tagp">15% · average × 15</span></div>
+  <div style="overflow-x:auto"><table class="cksum"><thead><tr><th>Category</th><th>Dish</th><th class="r">Points</th><th class="r">Decimal</th></tr></thead><tbody id="cksum"></tbody></table></div></div>
+  <p class="acchint">Tap a dish to open it. Finishing one opens the next.</p>
+  ${CKORDER.map((c,i)=>{const C=CK[c],d=st.k1.sel[c],nx=CKORDER[i+1];if(nx)nextLbl["ck|"+nx]=CK[nx].dishes[st.k1.sel[nx]][0];
+   const head=`<div class="ahead"><div class="kick">${C.label}</div><h3>${esc(C.dishes[d][0])}</h3></div><span class="pill" id="cks-${c}"></span>`;
+   const body=`<div class="dishsel"><label class="f"><span>${C.label}: which dish?</span><select data-k="k1.sel.${c}">${opts(Object.entries(C.dishes).map(([k,v])=>[k,v[0]]))}</select></label>${C.time?`<div class="meta1">${tBtn(C.time,C.label)}</div>`:""}</div>
+   ${C.note?`<p class="instr"><b>Proctor:</b> ${esc(C.note)}</p>`:""}
+   <p class="instr" style="background:var(--soft);border-left-color:var(--sage)"><b style="color:var(--ink)">Quality check:</b> Take a photo of the finished dish and assess it against the food quality guide within 1 minute of completion.</p>
+   ${rub(ckPath(c))}${noteBox(c,"Notes · "+C.label)}`;
+   return acc("ck",c,i,head,body,nx)}).join("")}${nextBtn("cook")}`;
+ $("#s1panels").innerHTML=S1SUB.map(([k])=>`<div class="s1p" id="s1p-${k}" ${k===st.k1.sub?"":"hidden"}>${P[k]}</div>`).join("");
+ fillInputs($("#t-s1"));
+ showSub(st.k1.sub);
+}
+function showSub(k){st.k1.sub=k;S1SUB.forEach(([x])=>{const p=$("#s1p-"+x);if(p)p.hidden=x!==k;const b=$("#sn-"+x);if(b)b.setAttribute("aria-selected",x===k)})}
+function rerub(path){const el=$("#rub-"+pid(path));if(el)el.outerHTML=rub(path)}
+const opts=a=>a.map(([v,l])=>`<option value="${v}">${esc(l)}</option>`).join("");
+const accOpen=(g,k,i)=>{const o=st.open||(st.open={});const v=o[g];return v===undefined?i===0:v===k};
+const acc=(g,k,i,head,body,next)=>`<details class="card acc" data-g="${g}" data-ak="${k}" ${accOpen(g,k,i)?"open":""}><summary>${head}<i class="chev" aria-hidden="true"></i></summary><div class="accb">${body}${next?`<div class="accnext"><button type="button" class="btn ghost" data-accnext="${g}|${next}">Done · next: ${esc(nextLbl[g+"|"+next]||"")} →</button></div>`:""}</div></details>`;
+const nextLbl={};
+function seg(k,opts,cur){return opts.map(([v,l,c])=>`<button type="button" data-seg="${k}" data-v="${v}" class="${c||""}" aria-pressed="${String(cur)===String(v)}">${l}</button>`).join("")}
+const refTxt=n=>{const r=VEG.find(x=>x[0]===n);return r?`<b>Spec · ${esc(r[0])}</b>${esc(r[1])}`:""};
+const YN=[[1,"Correct · 1","yes"],[0,"Incorrect · 0","no"]];
+function renderS2(){
+ $("#s2v").innerHTML=st.s2.map((v,i)=>`<div class="card"><div class="dishhd"><h3><span class="vnum">${i+1}</span>Vegetable #${i+1}</h3><span class="pill" id="s2p-${i}"></span></div>
+ <div class="veg"><label class="f"><span>Vegetable</span><select data-k="s2.${i}.name"><option value="">Choose…</option>${VEG.map(x=>`<option>${esc(x[0])}</option>`).join("")}<option>Other</option></select></label>
+ <label class="f"><span># of pieces in spec</span><div class="ptrow"><input type="number" inputmode="numeric" min="0" max="10" step="1" data-k="s2.${i}.pieces" data-max="10" style="font-size:18px;min-height:48px"><em>/ 10</em></div></label>
+ <div><span style="display:block;font-size:14px;font-weight:600;margin-bottom:6px">Examinee's call</span><div class="seg">${seg(`s2.${i}.spec`,[["in","In spec"],["out","Out of spec"]],v.spec)}</div></div></div>
+ <div class="ref" id="vref${i}" ${v.name&&v.name!=="Other"?"":"hidden"}>${refTxt(v.name)}</div>
+ <div class="crit" style="margin-top:12px"><div>Correctly identifies in / out of spec</div><div class="seg">${seg(`s2.${i}.id`,YN,v.id)}</div></div>
+ <div class="crit"><div>Knowledge check: correctly explains how to achieve spec</div><div class="seg">${seg(`s2.${i}.coach`,YN,v.coach)}</div></div>
+ </div>`).join("");
+}
+function obsRows(pref,items,store,withWhy){
+ return `<div class="rows"><div class="row head"><span></span><span>Observation</span><div class="tgs"><span class="hdtg">Proctor</span><span class="hdtg">Examinee</span></div></div>`+
+ items.map((it,i)=>{const t=withWhy?it[0]:it,o=store[i]||[0,0];return `<div class="row ${!!o[0]!==!!o[1]?"mis":""}" id="r-${pref}-${i}"><span class="n">${i+1}</span><span>${esc(t)}${withWhy?`<span class="why">Why: ${whyS(it[1])}</span>`:""}</span><div class="tgs"><button type="button" class="tg" data-tg="${pref}|${i}|0" aria-pressed="${!!o[0]}">Proctor</button><button type="button" class="tg" data-tg="${pref}|${i}|1" aria-pressed="${!!o[1]}">Examinee</button></div></div>`}).join("")+`</div>`;
+}
+function renderS3(){
+ S3.forEach(([n],d)=>{if(d)nextLbl["s3|"+d]=n});
+ $("#s3d").innerHTML=`<p class="acchint">Tap a station to open it. Finishing one opens the next.</p>`+S3.map(([n,items],d)=>acc("s3",String(d),d,`<div class="ahead"><h3>${n}</h3><span class="sub">${items.length} observations</span></div><span class="pill" id="s3s-${d}"></span>`,
+ `${obsRows("s3-"+d,items,st.s3.o[d]||{},false)}<label class="f" style="margin-top:14px"><span>Notes / discrepancies</span><textarea data-k="s3.n.${d}" style="min-height:70px"></textarea></label>`,d<S3.length-1?String(d+1):null)).join("");
+}
+const s4dishes=()=>["kp","oc",st.s4.grill,st.s4.side];
+function renderS4(){
+ $("#grillSel").innerHTML=opts(GRILLS);
+ $("#sideSel").innerHTML=opts(SIDES);
+ const D4=s4dishes();D4.forEach((k,i)=>{if(i)nextLbl["s4|"+k]=S4[k][0]});
+ $("#s4d").innerHTML=`<p class="acchint">Tap a dish to open it. Finishing one opens the next.</p>`+D4.map((k,i)=>{const [n,t,steps]=S4[k];const kc=st.s4.kc[k]||[];return acc("s4",k,i,`<div class="ahead"><h3>${n}</h3><span class="sub">${t} · ${steps.length} behaviors</span></div><span class="pill" id="s4s-${k}"></span>`,`
+ ${obsRows("s4-"+k,steps,st.s4.o[k]||{},true)}
+ <div class="kcwrap"><h4>Knowledge check · 3 opportunities</h4><p class="lead" style="margin:4px 0 6px;font-size:14px">Award 1 only if the whole answer is right. Where a step has more than one "why", one correct answer earns it.</p>
+ ${[0,1,2].map(j=>{const q=kc[j]||{};const s=q.s!==""&&q.s!=null?steps[q.s]:null;return `<div class="kc"><select data-kcs="${k}|${j}" aria-label="Knowledge check ${j+1} step"><option value="">Opportunity ${j+1}: pick a step…</option>${steps.map((s,i)=>`<option value="${i}" ${String(q.s)===String(i)?"selected":""}>${i+1}. ${esc(s[0])}</option>`).join("")}</select>
+ <div class="seg">${seg(`kc|${k}|${j}`,[[1,"Correct","yes"],[0,"Incorrect","no"]],q.ok)}</div><div class="ans" id="ans-${k}-${j}">${s?"<b>Expected</b>"+esc(whyTxt(s[1])):""}</div></div>`}).join("")}</div>
+ <label class="f" style="margin-top:14px"><span>Notes</span><textarea data-k="s4.n.${k}" style="min-height:70px"></textarea></label>`,D4[i+1]||null)}).join("");
+ fillInputs($("#t-s4"));
+}
+function fillInputs(root){root.querySelectorAll("[data-k]").forEach(el=>{const v=getK(el.dataset.k);el.value=v==null?"":v})}
+
+function calc(){
+ const r={};
+ const g=GATE.map((t,i)=>st.k1.g[i]);r.gate={fails:g.map((v,i)=>v==="f"?i:-1).filter(i=>i>=0),un:g.filter(v=>v!=="p"&&v!=="f").length,vals:g};
+ r.fs=scoreRub("fs");r.sauce=scoreRub("sauce");r.veg=vegPaths().map(p=>({p,...scoreRub(p)}));r.vegE=r.veg.reduce((a,x)=>a+x.e,0);
+ r.ck=CKORDER.map(c=>({c,label:CK[c].label,name:CK[c].dishes[st.k1.sel[c]][0],...scoreRub(ckPath(c))}));r.ckAvg=r.ck.reduce((a,x)=>a+x.d,0)/4;
+ r.s1=[{k:"fs",l:"Food Safety",m:10,v:r.fs.e/50*10,raw:`${r.fs.e} / 50`},{k:"sauce",l:"BOH Sauce Preparation",m:5,v:r.sauce.e/13*5,raw:`${r.sauce.e} / 13`},{k:"veg",l:"Vegetable Preparation",m:5,v:r.vegE/45*5,raw:`${r.vegE} / 45`},{k:"cook",l:"Cooking",m:15,v:r.ckAvg*15,raw:`avg ${r.ckAvg.toFixed(3)}`}];
+ r.wq=num(st.s1.wq,80);r.written=r.wq==null?null:r.wq/80*20;
+ r.s1sum=r.s1.reduce((a,x)=>a+(x.v||0),0);
+ let e2=0,g2=0;st.s2.forEach(v=>{["id","coach"].forEach(c=>{if(v[c]===0||v[c]===1){g2++;e2+=v[c]}})});
+ r.s2e=e2;r.s2g=g2;r.s2w=e2/6*5;
+ r.s3=S3.map(([n,items],d)=>{const o=st.s3.o[d]||{};let m=0;const mis=[];items.forEach((t,i)=>{const x=o[i]||[0,0];if(!!x[0]===!!x[1])m++;else mis.push([t,x])});return{n,m,max:items.length,mis}});
+ r.s3e=r.s3.reduce((a,x)=>a+x.m,0);r.s3w=r.s3e/S3MAX*20;
+ r.s4=s4dishes().map(k=>{const [n,,steps]=S4[k];const o=st.s4.o[k]||{};let m=0;const mis=[];steps.forEach((s,i)=>{const x=o[i]||[0,0];if(!!x[0]===!!x[1])m++;else mis.push([s[0],x])});const kc=(st.s4.kc[k]||[]).slice(0,3);const kcOk=kc.filter(q=>q&&q.ok===1).length;const kcDone=kc.filter(q=>q&&(q.ok===0||q.ok===1)).length;return{k,n,m,max:steps.length,mis,kc,kcOk,kcDone,steps}});
+ r.s4m=r.s4.reduce((a,x)=>a+x.m,0);r.s4p=r.s4.reduce((a,x)=>a+x.max,0);r.s4k=r.s4.reduce((a,x)=>a+x.kcOk,0);r.s4kd=r.s4.reduce((a,x)=>a+x.kcDone,0);
+ r.s4obs=r.s4m/r.s4p*70;r.s4kcp=r.s4k/12*30;r.s4w=(r.s4obs+r.s4kcp)*0.2;
+ r.total=Math.round((r.s1sum+(r.written||0)+r.s2w+r.s3w+r.s4w)*10)/10;
+ r.missing=[...(r.gate.un?["Safety gate"]:[]),...(r.written==null?["Written Exam"]:[])];
+ if(r.s2g<6)r.missing.push("Section 2 grading");
+ if(r.s4kd<12)r.missing.push("Section 4 knowledge checks");
+ const t=r.total;r.band=t>=90?["Pass","pass"]:t>=85?["Retake one section same day","b85"]:t>=80?["Retake entire exam same day","b80"]:["Retake after 2 weeks","b79"];
+ if(r.gate.fails.length)r.band=["Fail · safety gate","b79"];
+ return r;
+}
+const setW=(id,v,m)=>{const el=$(id);if(el)el.style.width=(v==null?0:v/m*100)+"%"};
+function update(){
+ const r=calc();
+ $("#tot").textContent=r.total.toFixed(1);
+ $("#arc").style.strokeDashoffset=364.4*(1-Math.min(100,r.total)/100);
+ $("#band").innerHTML=r.gate.fails.length?`<span class="chip b79">Fail · safety gate</span>`:r.missing.length?`<span class="chip">In progress · ${r.missing.length} left</span>`:`<span class="chip ${r.band[1]}">${r.band[0]}</span>`;
+ const i=st.info;$("#who").innerHTML=[i.exName&&"Examinee: "+i.exName,i.prName&&"Proctor: "+i.prName,i.date&&fmtDate(i.date),i.store&&"Store "+i.store].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("");
+ $("#s1t").textContent=f2(r.s1sum).replace(/\.00$/,"");$("#wrt").textContent=r.written==null?"—":f2(r.written).replace(/\.00$/,"");
+ setW("#m-written",r.written,20);{const w=$("#wrform");if(w)w.innerHTML=r.wq==null?"<span>Points = correct ÷ 80 × 20</span>":`<span><b>${r.wq}</b> correct ÷ 80 × 20 = <b>${f2(r.written)}</b> points</span>`}
+ $("#s1form").innerHTML=r.s1.map(x=>`<span>${x.l.replace("BOH ","").replace(" Preparation"," prep")} <b>${x.raw}</b> → ${f2(x.v)}</span>`).join("");
+ const sub={gate:r.gate.fails.length?"Fail":r.gate.un?`${5-r.gate.un}/5 marked`:"All pass",fs:`${r.fs.e} / 50`,sauce:`${r.sauce.e} / 13`,veg:`${r.vegE} / 45`,cook:`avg ${r.ckAvg.toFixed(2)}`};
+ S1SUB.forEach(([k])=>{const el=$("#snm-"+k);if(el)el.textContent=sub[k];const b=$("#sn-"+k);if(b)b.classList.toggle("bad",k==="gate"&&!!r.gate.fails.length)});
+ const gb=$("#gateban");if(gb){gb.className="gatebanner "+(r.gate.fails.length?"fail":r.gate.un?"pend":"ok");gb.textContent=r.gate.fails.length?"Automatic fail: the examinee failed the safety gate.":r.gate.un?`${r.gate.un} of 5 still to mark`:"All 5 passed"}
+ allPaths().forEach(p=>{const sc=scoreRub(p),id=pid(p);const t=$("#rt-"+id);if(t)t.innerHTML=`${sc.e} / ${sc.m}<small>${(sc.d*100).toFixed(1)}%</small>`;sc.areas.forEach((a,ai)=>{const el=$(`#ap-${id}-${ai}`);if(el){el.textContent=`${a.e} / ${a.m}`;el.classList.toggle("full",a.e===a.m)}})});
+ r.ck.forEach(x=>{const el=$("#cks-"+x.c);if(el){el.textContent=`${x.e} / ${x.m}`;el.classList.toggle("off",x.e<x.m)}});const cs=$("#cksum");if(cs)cs.innerHTML=r.ck.map(x=>`<tr><td>${x.label}</td><td>${esc(x.name)}</td><td class="r">${x.e} / ${x.m}</td><td class="r">${x.d.toFixed(3)}</td></tr>`).join("")+`<tr class="tot"><td colspan="3">Average decimal × 15</td><td class="r">${r.ckAvg.toFixed(3)} → ${f2(r.ckAvg*15)}</td></tr>`;
+ $("#s2e").textContent=r.s2e;$("#s2w").textContent=f2(r.s2w);
+ st.s2.forEach((v,x)=>{const p=$("#s2p-"+x);if(p){const pts=(v.id===1?1:0)+(v.coach===1?1:0),done=(v.id===0||v.id===1)&&(v.coach===0||v.coach===1);p.textContent=pts+" / 2";p.classList.toggle("off",done&&pts<2)}});
+ $("#s3e").textContent=r.s3e;$("#s3w").textContent=f2(r.s3w);
+ r.s3.forEach((x,d)=>{const el=$("#s3s-"+d);if(el){el.textContent=x.m+" / "+x.max+(x.m<x.max?" · "+(x.max-x.m)+" off":"");el.classList.toggle("off",x.m<x.max)}});
+ $("#s4o").textContent=r.s4m+"/"+r.s4p;$("#s4k").textContent=r.s4k+"/12";$("#s4w").textContent=f2(r.s4w);
+ r.s4.forEach(x=>{const el=$("#s4s-"+x.k);if(el){el.textContent=`${x.m} / ${x.max} · KC ${x.kcOk}/3`;el.classList.toggle("off",x.m<x.max)}});
+ const tm={s1:f2(r.s1sum)+" / 35",wr:r.written==null?"Not entered":f2(r.written)+" / 20",s2:f2(r.s2w)+" / 5",s3:f2(r.s3w)+" / 20",s4:f2(r.s4w)+" / 20",final:r.total.toFixed(1)+" / 100",info:st.info.exName?esc(st.info.exName):"Names & date"};
+ TABS.forEach(([k])=>{const el=$("#tm-"+k);if(el)el.innerHTML=tm[k]||""});
+ if(st.tab==="final")$("#report").innerHTML=report(r);
+ save();
+}
+
+function report(r){
+ const i=st.info,det=$("#detail").checked;
+ const meta=[["Examinee name",i.exName],["Examinee employee ID",i.exId],["Proctor name",i.prName],["Proctor employee ID",i.prId],["Date",i.date?fmtDate(i.date):""],["Store #",i.store]];
+ const rows=[["Food Safety",10,r.s1[0].v],["BOH Sauce Preparation",5,r.s1[1].v],["Vegetable Preparation",5,r.s1[2].v],["Cooking",15,r.s1[3].v],["Vegetable Review",5,r.s2w],["Serving Table Quality Review",20,r.s3w],["Cooking Observation & Knowledge Check",20,r.s4w],[r.wq==null?"Written Exam":`Written Exam (${r.wq} / 80 correct)`,20,r.written]];
+ const g=[["pass","Passing: 90% and above"],["b85","85–89%: can retake one section same day"],["b80","80–84%: can retake entire exam same day"],["b79","79% or lower: retake after 2 weeks"]];
+ const kn=st.k1.n||{};
+ const notes=[["Section 1 · Safety gate",kn.gate],["Section 1 · Food safety",kn.fs],["Section 1 · #1 Sauce",kn.sauce],["Section 1 · Vegetable prep",kn.veg],...CKORDER.map(c=>["Section 1 · "+CK[c].label,kn[c]]),["Section 1 (earlier notes)",st.notes.s1],["Written exam",st.notes.wr],["Section 2 · Vegetable review",st.notes.s2],["Section 3 · Serving table",st.notes.s3],...S3.map((d,x)=>["Section 3 · "+d[0],st.s3.n[x]]),["Section 4 · Cooking observation",st.notes.s4],...s4dishes().map(k=>["Section 4 · "+S4[k][0],st.s4.n[k]])].filter(n=>n[1]&&String(n[1]).trim());
+ const mark=x=>`Proctor ${x[0]?"✓":"—"} · Examinee ${x[1]?"✓":"—"}`;
+ const on=x=>!r.missing.length&&x===r.band[1];
+ let h=`<div class="rhd">${LOGO?`<img src="${LOGO}" alt="Panda Express">`:""}<div><h1>Above Store Level Practical · Final Scoring Sheet</h1><div class="sub">Store Visit | Field Copy</div></div></div>
+ <div class="meta">${meta.map(m=>`<div><b>${m[0]}</b><span>${esc(m[1]||"")}</span></div>`).join("")}</div>
+ <h2>Scoring summary</h2><table><thead><tr><th>Assessment component</th><th class="r">Points</th><th class="r">Earned</th></tr></thead><tbody>
+ ${rows.map(x=>`<tr><td>${x[0]}</td><td class="r">${x[1]}</td><td class="r">${x[2]==null?"—":f2(x[2])}</td></tr>`).join("")}
+ <tr class="tot"><td>Total score</td><td class="r">100</td><td class="r">${r.total.toFixed(1)}</td></tr></tbody></table>
+ <div class="res"><div><div class="k">TOTAL SCORE</div><b>${r.total.toFixed(1)}%</b></div><div class="rband">${r.missing.length?"Incomplete":esc(r.band[0])}</div></div>${r.missing.length?`<p class="muted" style="margin:-6px 0 10px">Still to score: ${esc(r.missing.join(", "))}</p>`:""}
+ ${r.gate.fails.length?`<p style="margin:-4px 0 10px;font-weight:700;color:#ce202e">Automatic fail: Food & Restaurant Safety gate. Failed: ${r.gate.fails.map(i=>esc(GATE[i])).join("; ")}</p>`:""}<h3>Retake guidance</h3><ul class="gd">${g.map(x=>`<li class="${on(x[0])?"on":""}">${x[1]}${on(x[0])?"  ◀":""}</li>`).join("")}</ul>`;
+ if(notes.length)h+=`<h2>Proctor notes</h2>${notes.map(n=>`<div class="avoid"><h3>${esc(n[0])}</h3><div class="note">${esc(n[1])}</div></div>`).join("")}`;
+ const ag=st.agr||{};h+=`<div class="agr"><h3>Proctor agreement</h3>${ag.ok&&ag.img?`<p>Before the exam, the proctor read and agreed to the proctor agreement: ${AGR.map(esc).join(" ")}</p>`:`<p><b style="color:#ce202e">Not signed.</b> The proctor agreement was not completed in this tool.</p>`}${ag.img?`<div class="sig"><div><div class="sv"><img src="${ag.img}" alt="Proctor agreement signature"></div><div class="sl">Proctor signature${i.prName?" · "+esc(i.prName):""}</div></div><div><div class="sv">${ag.date?esc(fmtDate(ag.date)):""}</div><div class="sl">Date</div></div></div>`:""}</div>`;
+ const sg=st.sig||{};h+=`<div class="sig"><div><div class="sv">${sg.img?`<img src="${sg.img}" alt="Proctor signature">`:""}</div><div class="sl">Proctor signature${i.prName?" · "+esc(i.prName):""}</div></div><div><div class="sv">${sg.date?esc(fmtDate(sg.date)):""}</div><div class="sl">Date</div></div></div>`;
+ if(det){
+  const miss=(lbl,sc)=>{const m=sc.areas.flatMap(a=>a.missed.map(x=>[a.t,x[0],x[1]]));return m.length?`<h3>${lbl}: points not earned</h3><table><tbody>${m.map(x=>`<tr><td style="width:28%">${esc(x[0])}</td><td>${esc(x[1])}</td><td class="r mis">−${x[2]}</td></tr>`).join("")}</tbody></table>`:""};
+  h+=`<div class="pb"></div><h2>Section 1 · Kitchen test practical</h2>
+  <h3>Food & restaurant safety gate</h3><table><tbody>${GATE.map((t,x)=>{const v=r.gate.vals[x];return `<tr><td>${esc(t)}</td><td class="r">${v==="p"?"Pass":v==="f"?'<b style="color:#ce202e">Fail</b>':"—"}</td></tr>`}).join("")}</tbody></table>
+  <table><thead><tr><th>Part</th><th class="r">Raw score</th><th class="r">Decimal</th><th class="r">Weight</th><th class="r">Points</th></tr></thead><tbody>
+  <tr><td>Food Safety</td><td class="r">${r.fs.e} / 50</td><td class="r">${(r.fs.e/50).toFixed(3)}</td><td class="r">10</td><td class="r">${f2(r.s1[0].v)}</td></tr>
+  <tr><td>BOH Sauce Preparation (#1 Sauce)</td><td class="r">${r.sauce.e} / 13</td><td class="r">${(r.sauce.e/13).toFixed(3)}</td><td class="r">5</td><td class="r">${f2(r.s1[1].v)}</td></tr>
+  <tr><td>Vegetable Preparation (${r.veg.map(v=>esc(areasFor(v.p)[0][0])).join(", ")})</td><td class="r">${r.vegE} / 45</td><td class="r">${(r.vegE/45).toFixed(3)}</td><td class="r">5</td><td class="r">${f2(r.s1[2].v)}</td></tr>
+  <tr><td>Cooking (average of 4 dishes)</td><td class="r"></td><td class="r">${r.ckAvg.toFixed(3)}</td><td class="r">15</td><td class="r">${f2(r.s1[3].v)}</td></tr>
+  <tr class="tot"><td colspan="4">Section 1 subtotal</td><td class="r">${f2(r.s1sum)} / 35</td></tr></tbody></table>
+  <h3>Cooking</h3><table><thead><tr><th>Category</th><th>Dish</th><th class="r">Score</th><th class="r">Decimal</th></tr></thead><tbody>${r.ck.map(x=>`<tr><td>${x.label}</td><td>${esc(x.name)}</td><td class="r">${x.e} / ${x.m}</td><td class="r">${x.d.toFixed(3)}</td></tr>`).join("")}<tr class="tot"><td colspan="3">Average decimal</td><td class="r">${r.ckAvg.toFixed(3)}</td></tr></tbody></table>
+  ${miss("Food safety",r.fs)}${miss("#1 Sauce",r.sauce)}${r.veg.map(v=>miss(areasFor(v.p)[0][0],v)).join("")}${r.ck.map(x=>miss(x.name,x)).join("")}`;
+  h+=`<h2>Section 2 · Vegetable review & knowledge check</h2><table><thead><tr><th>#</th><th>Vegetable</th><th class="r">Pieces in spec</th><th>Call</th><th class="r">Identifies</th><th class="r">Knowledge check</th></tr></thead><tbody>
+  ${st.s2.map((v,x)=>`<tr><td>${x+1}</td><td>${esc(v.name||"—")}</td><td class="r">${v.pieces!==""&&v.pieces!=null?esc(v.pieces)+" / 10":"—"}</td><td>${v.spec==="in"?"In spec":v.spec==="out"?"Out of spec":"—"}</td><td class="r">${v.id==null?"—":v.id+" / 1"}</td><td class="r">${v.coach==null?"—":v.coach+" / 1"}</td></tr>`).join("")}
+  <tr class="tot"><td colspan="4">Points ${r.s2e} of 6 · weighted (÷ 6 × 5)</td><td class="r" colspan="2">${f2(r.s2w)} / 5</td></tr></tbody></table>
+  <h2>Section 3 · Serving table quality review</h2><table><thead><tr><th>Dish</th><th class="r">Matches</th><th>Mismatched observations</th></tr></thead><tbody>
+  ${r.s3.map(x=>`<tr><td>${x.n}</td><td class="r">${x.m} / ${x.max}</td><td>${x.mis.length?x.mis.map(q=>`<div class="mis">${esc(q[0])} <span class="muted">(${mark(q[1])})</span></div>`).join(""):'<span class="muted">All match</span>'}</td></tr>`).join("")}
+  <tr class="tot"><td>Total</td><td class="r">${r.s3e} / ${S3MAX}</td><td>Weighted (÷ ${S3MAX} × 20): ${f2(r.s3w)} / 20</td></tr></tbody></table>
+  <h2>Section 4 · Cooking observation & knowledge check</h2><table><thead><tr><th>Dish observed</th><th class="r">Aligned</th><th class="r">KC</th><th>Mismatched behaviors</th></tr></thead><tbody>
+  ${r.s4.map(x=>`<tr><td>${x.n}</td><td class="r">${x.m} / ${x.max}</td><td class="r">${x.kcOk} / 3</td><td>${x.mis.length?x.mis.map(q=>`<div class="mis">${esc(q[0])} <span class="muted">(${mark(q[1])})</span></div>`).join(""):'<span class="muted">All aligned</span>'}</td></tr>`).join("")}</tbody></table>
+  <table><tbody><tr><td>Cooking observation (70%): ${r.s4m} / ${r.s4p} × 70</td><td class="r">${f2(r.s4obs)}</td></tr><tr><td>Knowledge check (30%): ${r.s4k} / 12 × 30</td><td class="r">${f2(r.s4kcp)}</td></tr><tr class="tot"><td>Sum × 0.2</td><td class="r">${f2(r.s4w)} / 20</td></tr></tbody></table>
+  <h3>Knowledge check answers</h3><table><thead><tr><th>Dish</th><th>Step asked</th><th>Expected why</th><th>Result</th></tr></thead><tbody>
+  ${r.s4.flatMap(x=>[0,1,2].map(j=>{const q=x.kc[j]||{};const s=q.s!==""&&q.s!=null?x.steps[q.s]:null;return `<tr><td>${j===0?x.n:""}</td><td>${s?esc(s[0]):"—"}</td><td>${s?esc(whyS(s[1])):"—"}</td><td>${q.ok===1?"Correct":q.ok===0?'<span class="mis">Incorrect</span>':"—"}</td></tr>`})).join("")}</tbody></table>`;
+ }
+ h+=`<div class="rft"><span>Above Store Level Practical</span><span>${esc(i.exName||"")}</span></div>`;
+ return h;
+}
+function fmtDate(d){const [y,m,dd]=d.split("-").map(Number);if(!y)return d;return new Date(y,m-1,dd).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"})}
+
+function show(t){st.tab=t;if(t==="final"&&st.sig&&!st.sig.date){st.sig.date=todayStr();const sd=$("#sigdate");if(sd)sd.value=st.sig.date}TABS.forEach(([k])=>{$("#t-"+k).hidden=k!==t;$("#tb-"+k).setAttribute("aria-selected",k===t)});const b=$("#tb-"+t);if(b&&b.scrollIntoView)b.scrollIntoView({block:"nearest",inline:"nearest"});update()}
+
+document.addEventListener("click",e=>{
+ const tb=e.target.closest("[data-tab]");if(tb){show(tb.dataset.tab);const top=$("nav").offsetTop;if(window.scrollY>top)window.scrollTo({top});return}
+ const fu=e.target.closest("[data-full]");if(fu){const [k,m]=fu.dataset.full.split("|");setK(k,m);const inp=document.querySelector(`[data-k="${k}"]`);if(inp)inp.value=m;update();return}
+ const sb=e.target.closest("[data-sub]");if(sb){showSub(sb.dataset.sub);update();const n=$("#s1nav");if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView({block:"start"});return}
+ const ri=e.target.closest("[data-ri]");if(ri){const [path,key]=ri.dataset.ri.split("|");const S=st.k1.r[path]=st.k1.r[path]||{};S[key]=!S[key];ri.setAttribute("aria-pressed",!!S[key]);update();return}
+ const ro=e.target.closest("[data-ro]");if(ro){const [path,key,oi]=ro.dataset.ro.split("|");const S=st.k1.r[path]=st.k1.r[path]||{};S[key]=S[key]===+oi?null:+oi;ro.parentElement.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",S[key]===+b.dataset.ro.split("|")[2]));update();return}
+ const al=e.target.closest("[data-alt]");if(al){const [path,ai,xi]=al.dataset.alt.split("|");const A=st.k1.a[path]=st.k1.a[path]||{};A[ai]=+xi;rerub(path);update();return}
+ const all=e.target.closest("[data-all],[data-none]");if(all){const path=all.dataset.all||all.dataset.none,on=!!all.dataset.all;const A=st.k1.a[path]||{};const S={};if(on)areasFor(path).forEach((a,ai)=>{let alt=null,items=a[1];if(!Array.isArray(items)){alt=A[ai]||0;items=a[1].alt[alt][1]}items.forEach((it,ii)=>{const key=alt==null?`${ai}-${ii}`:`${ai}-${alt}-${ii}`;S[key]=it[2]?0:true})});st.k1.r[path]=S;rerub(path);update();return}
+ const an=e.target.closest("[data-accnext]");if(an){const [g,k]=an.dataset.accnext.split("|");const t=document.querySelector(`details.acc[data-g="${g}"][data-ak="${k}"]`);if(t){t.open=true;accSet(t)}return}
+ const tmb=e.target.closest("[data-timer]");if(tmb){const [sec,l]=tmb.dataset.timer.split("|");startTimer(+sec,l);return}
+ const tg=e.target.closest("[data-tg]");if(tg){const [pref,i,w]=tg.dataset.tg.split("|");const sec=pref.slice(0,2),d=pref.slice(3);const store=sec==="s3"?st.s3.o:st.s4.o;store[d]=store[d]||{};const o=store[d][i]=store[d][i]||[0,0];o[w]=o[w]?0:1;tg.setAttribute("aria-pressed",!!o[w]);$("#r-"+pref+"-"+i).classList.toggle("mis",!!o[0]!==!!o[1]);update();return}
+ const sg=e.target.closest("[data-seg]");if(sg){const k=sg.dataset.seg;let v=sg.dataset.v;if(v==="0"||v==="1")v=+v;let cur;
+  if(k.startsWith("kc|")){const [,d,j]=k.split("|");st.s4.kc[d]=st.s4.kc[d]||[{},{},{}];const q=st.s4.kc[d][j]=st.s4.kc[d][j]||{};q.ok=q.ok===v?null:v;cur=q.ok}
+  else if(k==="s4.grill"||k==="s4.side"){setK(k,v);renderS4();update();return}
+  else if(k.startsWith("k1.sel.")||k==="k1.chop"){setK(k,v);renderS1();update();return}
+  else{setK(k,getK(k)===v?null:v);cur=getK(k)}
+  sg.parentElement.querySelectorAll("button").forEach(b=>{let bv=b.dataset.v;if(bv==="0"||bv==="1")bv=+bv;b.setAttribute("aria-pressed",cur===bv)});update();return}
+});
+document.addEventListener("input",e=>{
+ const el=e.target;
+ if(el.dataset.k){const v=el.value;setK(el.dataset.k,v);document.querySelectorAll(`[data-k="${el.dataset.k}"]`).forEach(o=>{if(o!==el)o.value=v});
+  if(el.dataset.max&&v!==""){const n=parseFloat(v);el.setCustomValidity(n<0||n>+el.dataset.max?"Must be 0 to "+el.dataset.max:"")}
+  const pc=el.dataset.k.match(/^k1\.pc\.(\w+)$/);if(pc&&v!==""&&!isNaN(parseFloat(v))){const path="veg."+pc[1];const S=st.k1.r[path]=st.k1.r[path]||{};S["0-1"]=parseFloat(v)>=8;const b=document.querySelector(`[data-ri="${path}|0-1"]`);if(b)b.setAttribute("aria-pressed",S["0-1"])}
+  if(/^k1\.sel\./.test(el.dataset.k)){renderS1();update();return}
+  if(el.dataset.k==="s4.grill"||el.dataset.k==="s4.side"){renderS4();update();return}
+  const m=el.dataset.k.match(/^s2\.(\d)\.name$/);if(m){const r=$("#vref"+m[1]);r.innerHTML=refTxt(v);r.hidden=!v||v==="Other"}
+  update();return}
+ if(el.dataset.kcs){const [d,j]=el.dataset.kcs.split("|");st.s4.kc[d]=st.s4.kc[d]||[{},{},{}];const q=st.s4.kc[d][j]=st.s4.kc[d][j]||{};q.s=el.value;const s=el.value!==""?S4[d][2][el.value]:null;$(`#ans-${d}-${j}`).innerHTML=s?"<b>Expected</b>"+esc(whyTxt(s[1])):"";update();return}
+});
+document.addEventListener("change",e=>{if(e.target.id==="detail")update()});
+function accSet(d){const g=d.dataset.g,o=st.open||(st.open={});if(d.open){o[g]=d.dataset.ak;document.querySelectorAll(`details.acc[data-g="${g}"]`).forEach(x=>{if(x!==d&&x.open)x.open=false});requestAnimationFrame(()=>{const t=d.getBoundingClientRect().top;if(t<0||t>innerHeight*0.6)d.scrollIntoView({block:"start",behavior:"smooth"})})}else if(o[g]===d.dataset.ak)o[g]=null;save()}
+let accClick=0;document.addEventListener("click",e=>{if(e.target.closest("details.acc>summary"))accClick=Date.now()},true);
+document.addEventListener("toggle",e=>{const d=e.target;if(d.matches&&d.matches("details.acc")&&Date.now()-accClick<1500){if(d.open||!document.querySelector(`details.acc[data-g="${d.dataset.g}"][open]`))accSet(d)}},true);
+let armT;
+$("#reset").addEventListener("click",e=>{const b=e.currentTarget;if(!b.classList.contains("arm")){b.classList.add("arm");b.textContent="Tap again to erase everything";clearTimeout(armT);armT=setTimeout(()=>{b.classList.remove("arm");b.textContent="Clear all and start over"},4000);return}
+ clearTimeout(armT);b.classList.remove("arm");b.textContent="Clear all and start over";st=blank();renderAll();sizePad();show("info");$("#savemsg").textContent="Cleared · ready for a new exam"});
+
+let inFrame=true;try{inFrame=window.self!==window.top}catch(e){}
+let dl=null,desk=null;
+const pr=$("#printBtn");if(!inFrame)pr.hidden=false;
+pr.addEventListener("click",async()=>{update();if(desk&&desk.window){try{await desk.window.print()}catch(e){$("#dlmsg").textContent="Click inside the app window, then try Print again."}}else{try{window.print()}catch(e){}}});
+if(window.claude&&typeof window.claude.use==="function"){
+ window.claude.use("downloads").then(d=>{dl=d}).catch(()=>{});
+ window.claude.use("desktop").then(async d=>{desk=d;if(!d)return;
+  if(d.window){pr.hidden=false;try{d.app.dock.setIcon(drawIcon())}catch(e){}}
+  else if(d.install){const st8=await d.install.state().catch(()=>"unavailable");const b=$("#installBtn");
+   if(st8==="available"||(st8==="installed"&&d.install.open)){$("#appcard").hidden=false;b.textContent=st8==="installed"?"Open app":"Install as app";
+    b.onclick=async()=>{const r=await (st8==="installed"?d.install.open():d.install.request()).catch(()=>"failed");if(r==="installed"){b.textContent="Installed";b.disabled=true}else if(r==="failed"||r==="unavailable")b.textContent="Couldn't install";}}}
+ }).catch(()=>{});
+}
+function drawIcon(){const c=document.createElement("canvas");c.width=c.height=256;const x=c.getContext("2d");
+ x.fillStyle=getComputedStyle(document.documentElement).getPropertyValue("--band").trim()||"#2c2929";x.beginPath();x.roundRect?x.roundRect(0,0,256,256,56):x.rect(0,0,256,256);x.fill();
+ x.lineCap="round";x.lineWidth=22;x.strokeStyle="rgba(255,255,255,.22)";x.beginPath();x.arc(128,128,82,0,Math.PI*2);x.stroke();
+ x.strokeStyle="#fff";x.beginPath();x.arc(128,128,82,-Math.PI/2,-Math.PI/2+Math.PI*1.5);x.stroke();
+ x.strokeStyle="#f6cf3c";x.lineWidth=12;const a=-Math.PI/2+Math.PI*1.8;x.beginPath();x.moveTo(128+Math.cos(a)*66,128+Math.sin(a)*66);x.lineTo(128+Math.cos(a)*100,128+Math.sin(a)*100);x.stroke();
+ x.fillStyle="#fff";x.font="800 54px Figtree, Arial, sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("ASL",128,132);
+ return c.toDataURL("image/png")}
+function printFallback(msg){const m=$("#dlmsg");update();try{window.print();m.textContent=msg||"Your browser's print window opened. Set the destination to \"Save as PDF\", then select Save."}catch(e){m.textContent="Open this file in Chrome or Edge to save a PDF."}}
+$("#pdfBtn").addEventListener("click",async()=>{
+ const b=$("#pdfBtn"),msg=$("#dlmsg");
+ if(!dl&&inFrame){msg.textContent="This preview can't save files. Download the tool, open it in Chrome or Edge, then select Save as PDF.";return}
+ if(!window.html2pdf){if(!inFrame)printFallback();else msg.textContent="The PDF maker didn't load. Check your connection and try again.";return}
+ const nm=(st.info.exName||"Examinee").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-")||"Examinee";
+ const fname=`ASL-Practical_${nm}_${st.info.date||"report"}.pdf`;
+ b.disabled=true;b.textContent="Making PDF…";msg.textContent="Building your PDF. This can take up to 20 seconds.";
+ const timeout=new Promise((_,rej)=>setTimeout(()=>rej({code:"slow"}),45000));
+ try{
+  const el=document.createElement("div");el.className="rp";el.style.cssText="width:720px;background:#fff;color:#2c2929";el.innerHTML=report(calc());
+  const w=html2pdf().set({margin:[12,12,14,12],filename:fname,image:{type:"jpeg",quality:0.95},html2canvas:{scale:1.6,backgroundColor:"#ffffff",logging:false,scrollX:0,scrollY:0,useCORS:true},jsPDF:{unit:"mm",format:"letter",orientation:"portrait"},pagebreak:{mode:["css","legacy"],before:".pb",avoid:["tr",".avoid",".res",".sig",".meta","h2","h3"]}}).from(el);
+  if(dl){const blob=await Promise.race([w.outputPdf("blob"),timeout]);await dl.save({filename:fname,data:blob});msg.textContent="PDF saved."}
+  else{const blob=await Promise.race([w.outputPdf("blob"),timeout]);const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);msg.textContent="PDF saved to your Downloads folder ("+fname+")."}
+ }catch(err){const c=err&&err.code;
+  if(c==="declined")msg.textContent="Save cancelled.";
+  else if(c==="rate_limited")msg.textContent="One moment, then try again.";
+  else if(!inFrame)printFallback("The PDF maker had trouble, so your browser's print window opened instead. Set the destination to \"Save as PDF\", then select Save.");
+  else msg.textContent="Couldn't make the PDF here. Download the tool and open it in Chrome or Edge.";}
+ finally{b.disabled=false;b.textContent="Save as PDF"}
+});
+
+const todayStr=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+function makePad(cid,hid,clr,dateId,obj,onChange){
+ const pad=$(cid),px=pad.getContext("2d");let drawing=false,dirty=false,last=null;
+ const size=()=>{const r=pad.getBoundingClientRect();if(!r.width)return;const dpr=window.devicePixelRatio||1;pad.width=Math.round(r.width*dpr);pad.height=Math.round(r.height*dpr);px.setTransform(dpr,0,0,dpr,0,0);px.lineCap="round";px.lineJoin="round";px.strokeStyle="#1d2a5c";px.lineWidth=2.6;
+  const o=obj();$(hid).hidden=!!o.img;if(o.img){const im=new Image();im.onload=()=>{px.drawImage(im,0,0,r.width,r.height)};im.src=o.img}};
+ const ptr=e=>{const r=pad.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+ pad.addEventListener("pointerdown",e=>{drawing=true;dirty=true;last=ptr(e);try{pad.setPointerCapture(e.pointerId)}catch(_){}px.beginPath();px.arc(last.x,last.y,1.2,0,Math.PI*2);px.fillStyle="#1d2a5c";px.fill();$(hid).hidden=true;e.preventDefault()});
+ pad.addEventListener("pointermove",e=>{if(!drawing)return;const p=ptr(e);px.beginPath();px.moveTo(last.x,last.y);px.lineTo(p.x,p.y);px.stroke();last=p});
+ const end=()=>{if(!drawing)return;drawing=false;if(dirty){const o=obj();o.img=pad.toDataURL("image/png");if(!o.date){o.date=todayStr();$(dateId).value=o.date}onChange&&onChange();update()}};
+ pad.addEventListener("pointerup",end);pad.addEventListener("pointercancel",end);pad.addEventListener("pointerleave",end);
+ $(clr).addEventListener("click",()=>{obj().img=null;dirty=false;const r=pad.getBoundingClientRect();px.clearRect(0,0,r.width,r.height);$(hid).hidden=false;onChange&&onChange();update()});
+ new ResizeObserver(size).observe(pad);return size}
+const agrUI=()=>{const a=st.agr||(st.agr={}),ok=!!(a.ok&&a.img);const p=$("#agrpill");p.textContent=ok?"Signed ✓":a.img||a.ok?"In progress":"Not signed";p.classList.toggle("off",!ok);$("#agrok").checked=!!a.ok};
+const sizeSig=makePad("#sigpad","#sighint","#sigClear","#sigdate",()=>st.sig);
+const sizeAgr=makePad("#agrpad","#agrhint","#agrClear","#agrdate",()=>st.agr||(st.agr={}),agrUI);
+function sizePad(){sizeSig();sizeAgr();agrUI()}
+$("#agrlist").innerHTML=AGR.map(t=>`<li>${esc(t)}</li>`).join("");
+$("#agrok").addEventListener("change",e=>{(st.agr||(st.agr={})).ok=e.target.checked;if(e.target.checked&&!st.agr.date){st.agr.date=todayStr();$("#agrdate").value=st.agr.date}agrUI();update()});
+agrUI();
+let T={end:0,left:0,run:false,iv:null,ac:null,label:""};
+const fmtT=x=>{x=Math.max(0,Math.ceil(x/1000));return Math.floor(x/60)+":"+String(x%60).padStart(2,"0")};
+function beep(){try{const a=T.ac;if(!a)return;[0,.35,.7].forEach(d=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.0001,a.currentTime+d);g.gain.exponentialRampToValueAtTime(.3,a.currentTime+d+.02);g.gain.exponentialRampToValueAtTime(.0001,a.currentTime+d+.25);o.start(a.currentTime+d);o.stop(a.currentTime+d+.3)})}catch(e){}}
+function tick(){const left=T.run?T.end-Date.now():T.left;$("#tclock").textContent=fmtT(left);if(T.run&&left<=0){T.run=false;clearInterval(T.iv);$("#timer").classList.add("done");$("#tlabel").textContent=T.label+" · time's up";$("#tpause").textContent="Restart";T.left=0;beep()}}
+function startTimer(sec,label){try{T.ac=T.ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}T.label=label;T.total=sec*1000;T.end=Date.now()+sec*1000;T.run=true;clearInterval(T.iv);T.iv=setInterval(tick,250);const el=$("#timer");el.hidden=false;el.classList.remove("done");$("#tlabel").textContent=label;$("#tpause").textContent="Pause";tick()}
+$("#tpause").addEventListener("click",()=>{if(T.run){T.left=T.end-Date.now();T.run=false;clearInterval(T.iv);$("#tpause").textContent="Resume"}else if(T.left>0){T.end=Date.now()+T.left;T.run=true;T.iv=setInterval(tick,250);$("#tpause").textContent="Pause"}else startTimer(T.total/1000,T.label);tick()});
+$("#tstop").addEventListener("click",()=>{T.run=false;clearInterval(T.iv);$("#timer").hidden=true});
+function renderAll(){renderS1();renderS2();renderS3();renderS4();fillInputs(document)}
+renderAll();
+if(!TABS.some(t=>t[0]===st.tab))st.tab="info";
+show(st.tab);
+}
+</script>
+</body></html>
