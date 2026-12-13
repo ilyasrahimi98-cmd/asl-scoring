@@ -225,6 +225,8 @@ details.acc>.accb{padding:16px clamp(16px,2.4vw,24px) clamp(16px,2.4vw,24px)}
 .btn.ghost{background:var(--soft);color:var(--ink);box-shadow:none}
 .acchint{color:var(--mut);font-size:14px;margin:0 4px 10px}
 .dishsel{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:flex-end;justify-content:space-between}.dishsel .f{flex:1 1 260px;max-width:460px}
+.ckstd{margin:10px 0 16px;border:1px solid var(--line);border-radius:14px;background:var(--soft);padding:12px}.ckstdh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:10px}.ckstdh .fqcap{margin:0}.ckstd .fqlist{margin-top:10px}
+@media(min-width:720px){.ckstd .fqlist{margin-top:0}}
 .fq{margin:0 0 16px;border:1px solid var(--line);border-radius:16px;background:var(--soft);overflow:hidden}
 .fq>summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.fq>summary::-webkit-details-marker{display:none}
 .fqt{font-weight:800;font-size:16px}.fqs{color:var(--mut);font-size:14px}
@@ -707,7 +709,7 @@ function renderS1(){
    const head=`<div class="ahead"><div class="kick">${C.label}</div><h3>${esc(C.dishes[d][0])}</h3></div><span class="pill" id="cks-${c}"></span>`;
    const body=`<div class="dishsel"><label class="f"><span>${C.label}: which dish?</span><select data-k="k1.sel.${c}">${opts(Object.entries(C.dishes).map(([k,v])=>[k,v[0]]))}</select></label>${C.time?`<div class="meta1">${tBtn(C.time,C.label)}</div>`:""}</div>
    ${C.note?`<p class="instr"><b>Proctor:</b> ${esc(C.note)}</p>`:""}
-   <p class="instr" style="background:var(--soft);border-left-color:var(--sage)"><b style="color:var(--ink)">Quality check:</b> Take a photo of the finished dish and assess it against the food quality guide within 1 minute of completion.</p>
+   <p class="instr" style="background:var(--soft);border-left-color:var(--sage)"><b style="color:var(--ink)">Quality check:</b> Take a photo of the finished dish and assess it against the food quality guide within 1 minute of completion.</p>${ckStd(c)}
    ${rub(ckPath(c))}${photoBox("ck-"+c)}${noteBox(c,"Notes · "+C.label)}`;
    return acc("ck",c,i,head,body,nx)}).join("")}${nextBtn("cook")}`;
  $("#s1panels").innerHTML=S1SUB.map(([k])=>`<div class="s1p" id="s1p-${k}" ${k===st.k1.sub?"":"hidden"}>${P[k]}</div>`).join("");
@@ -787,6 +789,8 @@ function renderS3(){
  S3.forEach((_,d)=>fqShow(d));
 }
 const FQV={},FQK=[["std","Standard","ok"],["oh","Overheld","warn"],["ex","Execution issues","bad"]];
+function ckStd(c){const nm=c==="teri"?"Grilled Teriyaki Chicken":CK[c].dishes[st.k1.sel[c]][0].split("·")[0].trim();const g=FQG[nm];if(!g)return"";
+ return `<div class="ckstd"><div class="ckstdh"><span class="fqcap ok">What it should look like · Standard</span><span class="fqs">${esc(nm)}</span></div><div class="fqg"><figure data-ckz="${esc(nm)}"><img src="${g.img.std}" alt="${esc(nm)}: standard" decoding="async"><span class="zoomhint">Tap to enlarge</span></figure><ul class="fqlist std">${g.std.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>`}
 function fqBlock(n,d){const g=FQG[n];if(!g)return"";const v=FQV[d]||"std";
  return `<details class="fq" ${st.fqHide?"":"open"}><summary><span class="fqt">Food quality guide</span><span class="fqs">What it should look like</span></summary>
  <div class="fqtabs" role="tablist">${FQK.map(([k,l,c])=>`<button type="button" role="tab" class="${c}" data-fqv="${d}|${k}" aria-selected="${k===v}"><i></i>${l}</button>`).join("")}</div><div class="fqbody" id="fqb-${d}"></div></details>`}
@@ -935,6 +939,7 @@ document.addEventListener("click",e=>{
  const pv=e.target.closest("[data-pvar]");if(pv){st.washPick=pv.dataset.pvar;save();document.querySelectorAll("details.procp[open]").forEach(procFill);return}
  const pg=e.target.closest("[data-pg]");if(pg){const [k,i]=pg.dataset.pg.split("|");openGallery(k,+i);return}
  const lbk=e.target.closest("[data-lb]");if(lbk){openLB(CUTI[lbk.dataset.lb],"Cutting spec · "+lbk.dataset.lbcap);return}
+ const ckz=e.target.closest("[data-ckz]");if(ckz){const n=ckz.dataset.ckz;openLB(FQG[n].img.std,n+" · Standard");return}
  const fz=e.target.closest("[data-fqzoom]");if(fz){fqZoom(+fz.dataset.fqzoom);return}
  const fs=e.target.closest("details.fq>summary");if(fs){const dd=fs.parentNode;setTimeout(()=>{st.fqHide=!dd.open;document.querySelectorAll("details.fq").forEach(x=>{if(x!==dd)x.open=dd.open});save()},0)}
  const an=e.target.closest("[data-accnext]");if(an){const [g,k]=an.dataset.accnext.split("|");const t=document.querySelector(`details.acc[data-g="${g}"][data-ak="${k}"]`);if(t){t.open=true;accSet(t)}return}
